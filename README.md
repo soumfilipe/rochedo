@@ -20,7 +20,7 @@ Documentação ao vivo: `docs/index.html` (publicada no GitHub Pages, em `/docs/
 | Avatar | `avatar.css` | `.ro-avatar` (`--pequeno`, `--grande`, `--redondo`) |
 | Progresso | `progresso.css` | `.ro-progresso` sobre `<progress>`; `--feito` |
 | Fab | `fab.css` | `.ro-fab`: ação principal flutuante |
-| Barra de ações | `barra-acoes.css` | `.ro-barra-acoes`: rodapé de formulário |
+| Barra de ações | `barra-acoes.css` | `.ro-barra-acoes`: rodapé de formulário; `--sobre-barra` em telas com a `.ro-barra` (fica acima da navegação no celular) |
 | Svelte | `svelte/` | `import { Abas, BotaoConfirmar, Folha, Icone, Interruptor } from 'rochedo/svelte'` (Svelte 5) |
 | Barra | `barra.css` | `.ro-barra`: navegação inferior com ação central; `--lateral` a partir de 768 px |
 | Seletor | `seletor.css` | `.ro-seletor`: `select` nativo estilizado; `--compacto` para uso em frase |

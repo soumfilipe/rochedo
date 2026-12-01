@@ -302,6 +302,14 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
     <div class="cartao" style="padding:0;overflow:hidden">
       <div class="ro-barra-acoes" style="position:static"><button class="ro-botao ro-botao--quieto" type="button">cancelar</button><button class="ro-botao ro-botao--principal" type="button">salvar</button></div>
     </div>
+    <p>Em telas que também têm a <code>.ro-barra</code> (navegação inferior), use <code>--sobre-barra</code>: no celular a barra de ações para logo acima da navegação, que já cuida da área segura do iOS; a partir de 768 px, quando a <code>.ro-barra</code> vira <code>--lateral</code>, volta ao fim da tela. Sem navegação inferior, use só <code>.ro-barra-acoes</code>.</p>
+    <div class="cartao">
+<pre>&lt;div class="ro-barra-acoes ro-barra-acoes--sobre-barra"&gt;
+  &lt;button class="ro-botao ro-botao--quieto"&gt;cancelar&lt;/button&gt;
+  &lt;button class="ro-botao ro-botao--principal"&gt;salvar&lt;/button&gt;
+&lt;/div&gt;
+&lt;nav class="ro-barra ro-barra--lateral"&gt;…&lt;/nav&gt;</pre>
+    </div>
   </section>
 
   <section>

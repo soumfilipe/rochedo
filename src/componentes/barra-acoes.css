@@ -3,7 +3,10 @@
      <button class="ro-botao ro-botao--quieto">cancelar</button>
      <button class="ro-botao ro-botao--principal">salvar</button>
    </div>
-   Fica colada ao fim da tela (sticky) e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela. */
+   Fica colada ao fim da tela (sticky) e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela.
+   ro-barra-acoes--sobre-barra: use em telas que também têm a .ro-barra (navegação inferior). No celular a barra de
+   ações para logo acima da navegação, que já cuida da área segura; a partir de 768 px, quando a .ro-barra vira
+   --lateral, volta ao fim da tela. Sem navegação inferior, use só .ro-barra-acoes. */
 .ro-barra-acoes {
   position: sticky;
   bottom: 0;
@@ -21,3 +24,16 @@
 }
 .ro-barra-acoes--fixa { position: fixed; left: 0; right: 0; }
 .ro-barra-acoes > .ro-botao--principal { margin-left: auto; }
+
+/* Acima da .ro-barra no celular; a área segura fica com a navegação, embaixo. */
+.ro-barra-acoes--sobre-barra {
+  bottom: calc(var(--ro-barra-altura, 64px) + env(safe-area-inset-bottom));
+  padding-bottom: var(--ro-espaco-3);
+}
+/* Mesmo breakpoint de barra.css: a .ro-barra vai para a lateral e a barra de ações volta ao fim da tela. */
+@media (min-width: 768px) {
+  .ro-barra-acoes--sobre-barra {
+    bottom: 0;
+    padding-bottom: calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
+  }
+}
