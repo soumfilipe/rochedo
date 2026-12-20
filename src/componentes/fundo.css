@@ -1,0 +1,49 @@
+/* Fundo: a cor suave com três manchas desfocadas onde o vidro pousa. Vai no <body> (ou no contêiner da tela).
+   <body class="ro-fundo ro-fundo--tarefas">
+   Cada área tem seu tom: --tarefas (violeta, céu, rosa), --feeds (pêssego, violeta, céu),
+   --social (céu, violeta, menta), --habitos (menta, pêssego, violeta). Sem modificador: o de tarefas.
+   As manchas são gradientes radiais (não um filter: blur), leves para rolar listas longas no iPhone.
+   Também define a fonte, a cor do texto e a suavização: o app não precisa repetir isso no body. */
+.ro-fundo {
+  --ro-mancha-a: var(--ro-mancha-violeta);
+  --ro-mancha-b: var(--ro-mancha-ceu);
+  --ro-mancha-c: var(--ro-mancha-rosa);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--ro-fundo);
+  background-image:
+    radial-gradient(60vmax 60vmax at -5% -10%, color-mix(in srgb, var(--ro-mancha-a) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+    radial-gradient(55vmax 55vmax at 110% 45%, color-mix(in srgb, var(--ro-mancha-b) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+    radial-gradient(55vmax 55vmax at 40% 115%, color-mix(in srgb, var(--ro-mancha-c) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ro-texto);
+  font-family: var(--ro-fonte);
+  font-size: var(--ro-tam-corpo);
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.ro-fundo--feeds { --ro-mancha-a: var(--ro-mancha-pessego); --ro-mancha-b: var(--ro-mancha-violeta); --ro-mancha-c: var(--ro-mancha-ceu); }
+.ro-fundo--social { --ro-mancha-a: var(--ro-mancha-ceu); --ro-mancha-b: var(--ro-mancha-violeta); --ro-mancha-c: var(--ro-mancha-menta); }
+.ro-fundo--habitos { --ro-mancha-a: var(--ro-mancha-menta); --ro-mancha-b: var(--ro-mancha-pessego); --ro-mancha-c: var(--ro-mancha-violeta); }
+/* O iOS ignora background-attachment: fixed e repinta o gradiente ao rolar; num pseudo-elemento fixo fica estável. */
+@supports (-webkit-touch-callout: none) {
+  .ro-fundo { background-image: none; }
+  .ro-fundo::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(60vmax 60vmax at -5% -10%, color-mix(in srgb, var(--ro-mancha-a) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+      radial-gradient(55vmax 55vmax at 110% 45%, color-mix(in srgb, var(--ro-mancha-b) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+      radial-gradient(55vmax 55vmax at 40% 115%, color-mix(in srgb, var(--ro-mancha-c) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ro-fundo { background-image: none; }
+  .ro-fundo::before { display: none; }
+}

@@ -1,0 +1,35 @@
+/* Check: o círculo de concluir uma tarefa. Alvo de 44 px com o círculo de 24 dentro.
+   <button class="ro-check" aria-pressed="false" aria-label="Concluir Treino na academia"><svg …/></button>
+   Feito: aria-pressed="true" (ou aria-checked="true" com role="checkbox"); o círculo enche de acento
+   e o ícone de dentro (icone('check', 14)) aparece. Vazio, o ícone fica escondido. */
+.ro-check {
+  flex: none;
+  width: var(--ro-alvo);
+  height: var(--ro-alvo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ro-sobre-acento-cheio);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-check::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--ro-anel);
+  border-radius: 50%;
+  transition: background var(--ro-rapido) var(--ro-easing), border-color var(--ro-rapido);
+}
+.ro-check { position: relative; }
+.ro-check > *, .ro-check svg { position: relative; visibility: hidden; }
+.ro-check[aria-pressed='true']::before, .ro-check[aria-checked='true']::before { border: 0; background: var(--ro-acento-cheio); }
+.ro-check[aria-pressed="true"] > *, .ro-check[aria-checked="true"] > *, .ro-check[aria-pressed="true"] svg, .ro-check[aria-checked="true"] svg { visibility: visible; }
+.ro-check:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: -4px; border-radius: 50%; }
+.ro-check:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .ro-check::before { transition: none; } }

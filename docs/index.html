@@ -7,32 +7,33 @@
 <link rel="stylesheet" href="../dist/rochedo.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ro-fundo); color: var(--ro-texto); font-family: var(--ro-fonte-titulo); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; }
   main { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; display: flex; flex-direction: column; gap: 40px; }
-  h1 { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
-  h2 { margin: 0 0 12px; font-family: var(--ro-fonte-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ro-apoio); }
-  p { margin: 0 0 12px; color: var(--ro-texto-forte-apoio); line-height: 1.5; }
-  code, .mono { font-family: var(--ro-fonte-mono); font-size: 13px; }
+  h1 { margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 12px; padding: 0 6px; font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; color: var(--ro-texto-forte-apoio); line-height: 1.45; }
+  main > section > p, main > header > p { padding: 12px 16px; border-radius: var(--ro-raio-campo); background: var(--ro-vidro); -webkit-backdrop-filter: var(--ro-desfoque); backdrop-filter: var(--ro-desfoque); }
+  code, .mono { font-family: var(--ro-fonte-codigo); font-size: 13px; }
   .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .botao { min-height: var(--ro-alvo); padding: 0 18px; border: 1px solid var(--ro-borda); border-radius: var(--ro-raio-pilula); background: transparent; color: var(--ro-texto); font: 700 13px var(--ro-fonte-mono); cursor: pointer; }
+  .botao { min-height: var(--ro-alvo); padding: 0 18px; border: 1px solid var(--ro-borda); border-radius: var(--ro-raio-pilula); background: var(--ro-vidro-forte); color: var(--ro-texto); font: 600 15px var(--ro-fonte); cursor: pointer; }
   .cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .cor { border: 1px solid var(--ro-borda); border-radius: var(--ro-raio-campo); overflow: hidden; background: var(--ro-superficie); }
   .cor i { display: block; height: 52px; }
-  .cor span { display: block; padding: 8px 10px; font: 12px var(--ro-fonte-mono); color: var(--ro-texto-forte-apoio); overflow-wrap: anywhere; }
-  .cartao { padding: 18px; border: 1px solid var(--ro-borda); border-radius: var(--ro-raio-card); background: var(--ro-superficie); display: flex; flex-direction: column; gap: 14px; }
-  pre { margin: 0; padding: 14px; border-radius: var(--ro-raio-campo); background: var(--ro-superficie-2); overflow-x: auto; font: 12px/1.5 var(--ro-fonte-mono); color: var(--ro-texto-forte-apoio); }
+  .cor span { display: block; padding: 8px 10px; font: 12px var(--ro-fonte-codigo); color: var(--ro-texto-forte-apoio); overflow-wrap: anywhere; }
+  .cartao { padding: 18px; border: 1px solid var(--ro-vidro-borda); border-radius: var(--ro-raio-card); background: var(--ro-vidro); -webkit-backdrop-filter: var(--ro-desfoque); backdrop-filter: var(--ro-desfoque); box-shadow: var(--ro-sombra-vidro); display: flex; flex-direction: column; gap: 14px; }
+  pre { margin: 0; padding: 14px; border-radius: var(--ro-raio-campo); background: var(--ro-superficie-2); overflow-x: auto; font: 12px/1.5 var(--ro-fonte-codigo); color: var(--ro-texto-forte-apoio); }
   ul { margin: 0; padding-left: 20px; color: var(--ro-texto-forte-apoio); line-height: 1.6; }
 </style>
 </head>
-<body>
+<body class="ro-fundo">
 <main>
   <header>
     <div class="barra">
-      <h2 style="margin:0">rochedo · v0.8</h2>
+      <p class="ro-rotulo" style="margin:0;padding:0;background:none">Rochedo · v1.0</p>
       <button class="botao" id="tema" type="button">tema: auto</button>
     </div>
     <h1>Rochedo</h1>
-    <p>Design system do Paquiderme, do Life OS e dos próximos projetos. CSS puro: variáveis, fontes, ícones e componentes, sem depender de framework.</p>
+    <p>Design system do Life OS (com o Social, antes Paquiderme) e dos próximos projetos. Desde o 1.0 segue o visual Vidro: camadas de vidro translúcido sobre um fundo de cor suave, como nas Human Interface Guidelines da Apple. CSS puro: variáveis, ícones e componentes, sem depender de framework.</p>
   </header>
 
   <section>
@@ -43,15 +44,19 @@
   <section>
     <h2>tipografia</h2>
     <div class="cartao">
-      <div style="font-size:40px;font-weight:800;letter-spacing:-0.02em">Bricolage Grotesque</div>
-      <p style="margin:0">Títulos e texto corrido, em 400, 700 e 800.</p>
-      <div class="mono" style="font-size:16px;font-weight:700">JetBrains Mono · rótulos, handles, horários</div>
+      <p class="ro-rotulo">Eyebrow · 13/18, 600</p>
+      <div style="font:700 34px/41px var(--ro-fonte);letter-spacing:-0.02em">Large title · 34/41</div>
+      <div style="font:700 20px/25px var(--ro-fonte)">Title 3 · 20/25, seções</div>
+      <div style="font:600 17px/22px var(--ro-fonte)">Headline · 17/22, títulos de barra e nomes</div>
+      <div style="font:400 17px/22px var(--ro-fonte)">Body · 17/22, tarefas e texto principal</div>
+      <div style="font:400 13px/18px var(--ro-fonte);color:var(--ro-apoio)">Footnote · 13/18 · horários e metadados</div>
+      <p style="margin:0">Uma família só: a fonte do sistema (<code>--ro-fonte</code>: SF Pro nos aparelhos Apple, Inter como alternativa). Não há arquivos de fonte. <code>--ro-fonte-codigo</code> só para código.</p>
     </div>
   </section>
 
   <section>
     <h2>abas</h2>
-    <p>Navegação entre vistas irmãs da mesma tela. Trilho em pílula de 44 px, itens mono de 36 px, aba atual no acento. Filtros dentro de uma lista não são abas.</p>
+    <p>Navegação entre vistas irmãs da mesma tela. Controle segmentado: trilho cinza translúcido, itens de 36 px, a aba atual vira um polegar claro com sombra. Filtros dentro de uma lista não são abas.</p>
     <div class="cartao">
       <nav class="ro-abas" id="abas-1" aria-label="exemplo">
         <button type="button" aria-selected="true">notas</button>
@@ -109,7 +114,7 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>botões</h2>
-    <p>Sempre pílula, 44 px no mínimo, rótulo em mono. Uma ação principal por tela; o resto é secundário ou quieto.</p>
+    <p>Sempre pílula, 44 px no mínimo, rótulo com verbo no infinitivo. O principal é roxo cheio com sombra, um por área de tela; o secundário é de vidro; o quieto é só texto.</p>
     <div class="cartao">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="ro-botao ro-botao--principal" type="button">salvar</button>
@@ -150,7 +155,7 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>linha de lista</h2>
-    <p>Item de uma lista: início (ícone ou capa), corpo com título e detalhe em mono, fim (selo ou seta). Mínimo de 56 px, separadas por filete, sem cartão.</p>
+    <p>Item de uma lista: início (ícone ou capa), corpo com título e detalhe em 13 px, fim (selo ou seta). Mínimo de 56 px, separadas por filete fino. A lista agrupada vai dentro de um cartão de vidro (<code>ro-cartao ro-cartao--lista</code>); <code>ro-linha--feita</code> risca o título.</p>
     <div class="cartao">
       <ul class="ro-lista">
         <li><a class="ro-linha" href="#linhas"><span class="ro-linha__corpo"><span class="ro-linha__titulo">Torto Arado</span><span class="ro-linha__sub">Itamar Vieira Junior · 2019</span></span><span class="ro-linha__fim"><span class="ro-selo ro-selo--acento">lendo</span></span></a></li>
@@ -214,22 +219,22 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>espaço e texto</h2>
-    <p>Passo de 4 px para espaçamento (<code>--ro-espaco-1</code> a <code>-6</code>: 4, 8, 12, 16, 24, 32) e uma escala curta de texto (<code>--ro-tam-micro</code> 11, <code>-rotulo</code> 12, <code>-pequeno</code> 13, <code>-corpo</code> 16, <code>-destaque</code> 20, <code>-titulo</code> 44). Use os tokens em vez de números soltos.</p>
+    <p>Passo de 4 px para espaçamento (<code>--ro-espaco-1</code> a <code>-6</code>: 4, 8, 12, 16, 24, 32) e a escala de texto do iOS (<code>--ro-tam-micro</code> 11, <code>-rotulo</code> 13, <code>-pequeno</code> 15, <code>-callout</code> 16, <code>-corpo</code> 17, <code>-destaque</code> 20, <code>-titulo-2</code> 22, <code>-titulo</code> 34). Raios: <code>--ro-raio-pequeno</code> 8, <code>-campo</code> 12, <code>-card</code> 22, <code>-painel</code> 28, <code>-pilula</code>. Use os tokens em vez de números soltos.</p>
   </section>
 
   <section>
     <h2>rótulo e cabeçalho</h2>
-    <p>O rótulo em mono marca seções e dá contexto ao título. O cabeçalho de tela leva o título grande e o cursor ▌, uma vez por tela. A variação <code>--barra</code> é a barra de topo compacta, que fica fixa ao rolar.</p>
+    <p>O rótulo (eyebrow, caixa alta) dá contexto ao título; <code>ro-secao</code> é o título de seção. O cabeçalho de tela leva o título grande, com uma palavra só. A variação <code>--barra</code> é a barra de topo em vidro, que fica fixa ao rolar.</p>
     <div class="cartao" style="display:flex;flex-direction:column;gap:16px">
       <header class="ro-cabecalho">
-        <div class="ro-cabecalho__texto"><p class="ro-rotulo">dom, 22 nov</p><h1 class="ro-cabecalho__titulo">Hoje<span class="ro-cabecalho__cursor" aria-hidden="true">▌</span></h1></div>
+        <div class="ro-cabecalho__texto"><p class="ro-rotulo">Domingo, 20 de dezembro</p><h1 class="ro-cabecalho__titulo">Hoje</h1></div>
         <div class="ro-cabecalho__acoes"><button class="ro-botao ro-botao--icone" type="button" aria-label="buscar" id="ca-1"></button></div>
       </header>
       <header class="ro-cabecalho ro-cabecalho--barra" style="position:static"><button class="ro-botao ro-botao--quieto ro-botao--icone" type="button" aria-label="voltar" id="ca-2"></button><strong class="ro-cabecalho__titulo">Perfil</strong></header>
 <pre>&lt;header class="ro-cabecalho"&gt;
   &lt;div class="ro-cabecalho__texto"&gt;
-    &lt;p class="ro-rotulo"&gt;dom, 22 nov&lt;/p&gt;
-    &lt;h1 class="ro-cabecalho__titulo"&gt;Hoje&lt;span class="ro-cabecalho__cursor" aria-hidden="true"&gt;▌&lt;/span&gt;&lt;/h1&gt;
+    &lt;p class="ro-rotulo"&gt;Domingo, 20 de dezembro&lt;/p&gt;
+    &lt;h1 class="ro-cabecalho__titulo"&gt;Hoje&lt;/h1&gt;
   &lt;/div&gt;
   &lt;div class="ro-cabecalho__acoes"&gt;…botões de ícone…&lt;/div&gt;
 &lt;/header&gt;</pre>
@@ -238,7 +243,7 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>cartão</h2>
-    <p>Bloco com borda e raio para agrupar conteúdo. <code>--preenchido</code> usa o fundo de superfície; <code>--clicavel</code> serve para o cartão inteiro como link ou botão. Sem sombra.</p>
+    <p>Superfície de vidro para agrupar conteúdo: texto nunca fica direto sobre as manchas do fundo. <code>--preenchido</code> é o vidro mais opaco; <code>--clicavel</code> serve para o cartão inteiro como link ou botão; <code>--lista</code> recebe uma <code>ro-lista</code>.</p>
     <div class="cartao" style="display:flex;flex-direction:column;gap:12px">
       <section class="ro-cartao"><p class="ro-rotulo">nenhum hábito ainda</p><p style="margin:8px 0 0">Crie um hábito diário ou de algumas vezes por semana.</p></section>
       <a class="ro-cartao ro-cartao--preenchido ro-cartao--clicavel" href="#cart"><p class="ro-rotulo">hábitos</p><strong>criar o primeiro</strong></a>
@@ -247,14 +252,14 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>barra de navegação</h2>
-    <p>Barra inferior com itens e uma ação central opcional. A página atual leva <code>aria-current="page"</code>. Com <code>ro-barra--lateral</code> ela vira coluna à esquerda a partir de 768 px. Reserve o espaço no fim da página com <code>--ro-barra-altura</code>.</p>
+    <p>Pílula de vidro flutuante com até 5 itens e uma ação central opcional. A página atual leva <code>aria-current="page"</code> e ganha fundo roxo suave. Com <code>ro-barra--lateral</code> vira painel de vidro de 220 px à esquerda a partir de 768 px. Reserve o espaço com <code>--ro-barra-altura</code> embaixo e <code>--ro-barra-largura</code> à esquerda.</p>
     <div class="cartao" style="padding:0;overflow:hidden">
-      <nav class="ro-barra" id="ba-1" aria-label="Exemplo" style="position:static">
-        <a class="ro-barra__item" href="#ba" aria-current="page"><span class="ro-barra__icone"></span><span class="ro-barra__nome">hoje</span></a>
-        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"><span class="ro-barra__contador">3</span></span><span class="ro-barra__nome">inbox</span></a>
+      <nav class="ro-barra" id="ba-1" aria-label="Exemplo" style="position:static;margin:12px;max-width:none">
+        <a class="ro-barra__item" href="#ba" aria-current="page"><span class="ro-barra__icone"></span><span class="ro-barra__nome">Hoje</span></a>
+        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"><span class="ro-barra__contador">3</span></span><span class="ro-barra__nome">Social</span></a>
         <button class="ro-barra__acao" type="button" aria-label="capturar"></button>
-        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"></span><span class="ro-barra__nome">mês</span></a>
-        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"></span><span class="ro-barra__nome">biblioteca</span></a>
+        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"></span><span class="ro-barra__nome">Mês</span></a>
+        <a class="ro-barra__item" href="#ba"><span class="ro-barra__icone"></span><span class="ro-barra__nome">Biblioteca</span></a>
       </nav>
     </div>
   </section>
@@ -272,12 +277,12 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
 
   <section>
     <h2>avatar</h2>
-    <p>Quadrado de cantos arredondados (<code>--redondo</code> para círculo), em três tamanhos. Sem imagem, mostra a inicial. Com o nome ao lado, o <code>alt</code> fica vazio.</p>
+    <p>Redondo (<code>--quadrado</code> para cantos arredondados), em três tamanhos. Sem imagem, mostra a inicial. Com o nome ao lado, o <code>alt</code> fica vazio.</p>
     <div class="cartao" style="display:flex;gap:12px;align-items:center">
       <div style="display:flex;gap:12px;align-items:center"><span class="ro-avatar ro-avatar--pequeno" aria-hidden="true">f</span>
       <span class="ro-avatar" aria-hidden="true">a</span>
       <span class="ro-avatar ro-avatar--grande" aria-hidden="true">f</span>
-      <span class="ro-avatar ro-avatar--redondo" aria-hidden="true">f</span>
+      <span class="ro-avatar ro-avatar--quadrado" aria-hidden="true">f</span>
     </div></div>
   </section>
 
@@ -325,12 +330,63 @@ abrirFolha({ titulo: 'Livro', itens: [
   </section>
 
   <section>
+    <h2>fundo e vidro</h2>
+    <p>O fundo é a cor suave com três manchas (<code>ro-fundo</code> no body), num tom por área: <code>--tarefas</code>, <code>--feeds</code>, <code>--social</code>, <code>--habitos</code>. Sobre ele, tudo que tem texto é vidro: <code>ro-vidro</code> para cartões e listas, <code>--forte</code> para o que flutua, <code>--barra</code> para pílulas. Com “reduzir transparência” o vidro vira superfície sólida; com “aumentar contraste” as bordas ficam fortes.</p>
+    <div class="cartao" style="gap:12px">
+      <div class="ro-vidro" style="padding:16px">ro-vidro</div>
+      <div class="ro-vidro ro-vidro--forte" style="padding:16px">ro-vidro--forte</div>
+      <div class="ro-vidro ro-vidro--barra" style="padding:12px 18px">ro-vidro--barra</div>
+<pre>&lt;body class="ro-fundo ro-fundo--feeds"&gt;
+  &lt;section class="ro-vidro"&gt;…&lt;/section&gt;</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>check</h2>
+    <p>O círculo de concluir tarefa: alvo de 44 px, círculo de 24. Feito com <code>aria-pressed="true"</code>, enche de roxo e mostra o ✓. O rótulo diz a ação e o alvo: “Concluir Treino na academia”.</p>
+    <ul class="ro-lista ro-cartao ro-cartao--lista" id="ck">
+      <li><div class="ro-linha"><button class="ro-check" type="button" aria-pressed="true" aria-label="Concluir Treino na academia"></button><span class="ro-linha__corpo"><span class="ro-linha__titulo">Treino na academia</span><span class="ro-linha__sub">07:00 · Saúde</span></span></div></li>
+      <li><div class="ro-linha"><button class="ro-check" type="button" aria-pressed="false" aria-label="Concluir Revisar o PRD"></button><span class="ro-linha__corpo"><span class="ro-linha__titulo">Revisar o PRD</span><span class="ro-linha__sub">10:00 · Trabalho</span></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>número e semana</h2>
+    <p><code>ro-numero</code> destaca um dado num cartão. <code>ro-semana</code> é a faixa de sete dias com o anel do que foi feito: vazio, <code>--parcial</code> (roxo) ou <code>--completo</code> (verde).</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="ro-numero ro-cartao"><span class="ro-numero__rotulo">Sequência</span><span class="ro-numero__valor">12 dias</span><span class="ro-numero__nota">Recorde: 21</span></div>
+      <div class="ro-numero ro-cartao"><span class="ro-numero__rotulo">Esta semana</span><span class="ro-numero__valor">18 de 24</span><span class="ro-numero__nota">75% feito</span></div>
+    </div>
+    <div class="ro-semana ro-cartao" role="group" aria-label="Semana" style="margin-top:12px">
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Segunda, 14, tudo feito"><span class="ro-semana__nome">S</span><span class="ro-semana__anel ro-semana__anel--completo">14</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Terça, 15, parte feita"><span class="ro-semana__nome">T</span><span class="ro-semana__anel ro-semana__anel--parcial">15</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Quarta, 16, tudo feito"><span class="ro-semana__nome">Q</span><span class="ro-semana__anel ro-semana__anel--completo">16</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="true" aria-label="Quinta, 17, parte feita"><span class="ro-semana__nome">Q</span><span class="ro-semana__anel ro-semana__anel--parcial">17</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Sexta, 18"><span class="ro-semana__nome">S</span><span class="ro-semana__anel">18</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Sábado, 19"><span class="ro-semana__nome">S</span><span class="ro-semana__anel">19</span></button>
+      <button class="ro-semana__dia" type="button" aria-pressed="false" aria-label="Domingo, 20"><span class="ro-semana__nome">D</span><span class="ro-semana__anel">20</span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>tocador</h2>
+    <p>O mini player de áudio, em vidro, 12 px acima da barra de navegação. Abaixo está solto (<code>--solto</code>) só para a demonstração.</p>
+    <div class="ro-tocador ro-tocador--solto" role="region" aria-label="Tocando agora">
+      <span class="ro-tocador__capa" aria-hidden="true"></span>
+      <div class="ro-tocador__corpo"><span class="ro-tocador__titulo">Software livre no dia a dia</span><span class="ro-tocador__fonte">Podcast Livre · 42 min</span></div>
+      <button class="ro-botao ro-botao--icone ro-botao--quieto" type="button" aria-label="Mais opções" id="tc-1"></button>
+      <progress class="ro-tocador__progresso" value="30" max="100" aria-label="Posição"></progress>
+    </div>
+  </section>
+
+  <section>
     <h2>svelte</h2>
     <p>Os componentes com comportamento também existem para Svelte 5, em <code>rochedo/svelte</code>. O resto é só CSS: use as classes <code>.ro-*</code> direto. O aviso rápido não tem componente, porque <code>aviso()</code> já funciona dentro do Svelte.</p>
-<pre>import { Abas, BotaoConfirmar, Folha, Icone, Interruptor } from 'rochedo/svelte';
+<pre>import { Abas, BotaoConfirmar, Check, Folha, Icone, Interruptor } from 'rochedo/svelte';
 
 &lt;Abas itens={[{ id: 'notas', rotulo: 'notas' }, { id: 'ideias', rotulo: 'ideias', contagem: 3 }]} bind:valor={aba} nome="coleções" /&gt;
 &lt;Interruptor bind:marcado={notificar} rotulo="notificações" /&gt;
+&lt;Check bind:feito rotulo="Concluir Treino na academia" /&gt;
 &lt;BotaoConfirmar aoConfirmar={apagar}&gt;apagar&lt;/BotaoConfirmar&gt;
 &lt;Folha bind:aberta titulo="Livro" itens={[{ rotulo: 'Editar', icone: 'edit', aoClicar: editar }]} /&gt;</pre>
     <p><code>Abas</code> troca de aba com as setas; <code>Folha</code> fecha com ESC e toque no fundo e tem <code>cancelar</code>, <code>href</code> e <code>manterAberta</code> nos itens como a versão em JS. Requer <code>svelte@^5</code>.</p>
@@ -340,7 +396,8 @@ abrirFolha({ titulo: 'Livro', itens: [
     <h2>como usar</h2>
     <ul>
       <li>Sem build: copie <code>dist/</code> para o projeto e ligue <code>rochedo.css</code>.</li>
-      <li>Com build: <code>npm i github:soumfilipe/rochedo#v0.8.0</code> e <code>import 'rochedo'</code>.</li>
+      <li>Com build: <code>npm i github:soumfilipe/rochedo#v1.0.0</code> e <code>import 'rochedo'</code>.</li>
+      <li>Fundo: <code>&lt;body class="ro-fundo ro-fundo--tarefas"&gt;</code> (ou <code>--feeds</code>, <code>--social</code>, <code>--habitos</code>).</li>
       <li>Ícones: <code>import { icone } from 'rochedo/icones.js'</code>.</li>
       <li>Tema: automático pela preferência do sistema, ou <code>&lt;html data-tema="claro|escuro"&gt;</code>.</li>
     </ul>
@@ -358,13 +415,15 @@ abrirFolha({ titulo: 'Livro', itens: [
   document.querySelectorAll('#ba-1 .ro-barra__icone').forEach((el, i) => el.prepend(icone(['home', 'notifications', 'clock', 'bookmark'][i], 24)));
   document.querySelector('#ba-1 .ro-barra__acao').append(icone('add', 26));
   document.getElementById('fab-1').append(icone('edit', 24));
+  document.querySelectorAll('#ck .ro-check').forEach((b) => { b.append(icone('check', 14)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  document.getElementById('tc-1').append(icone('more', 22));
   import { confirmar } from '../dist/confirmar.js';
   confirmar(document.getElementById('apagar'), () => aviso('Apagado (de mentira)'), { rotulo: 'toque de novo para apagar' });
   document.getElementById('av-1').onclick = () => aviso('Nota salva');
   document.getElementById('av-2').onclick = () => aviso('Nota apagada', { acao: { rotulo: 'desfazer', aoClicar: () => aviso('Restaurada') } });
   document.getElementById('av-3').onclick = () => aviso('Não foi possível salvar', { tipo: 'erro' });
   // paleta lida das variáveis, para a página nunca mentir sobre os valores
-  const nomes = ['fundo','superficie','superficie-2','texto','texto-forte-apoio','apoio','borda','acento','sobre-acento','perigo','roxo','profundo','sucesso'];
+  const nomes = ['fundo','superficie','vidro','vidro-forte','texto','texto-forte-apoio','apoio','texto-feito','borda','acento','acento-cheio','acento-suave','sucesso','sucesso-cheio','perigo','alerta','favorito','bandeira','mancha-violeta','mancha-ceu','mancha-rosa','mancha-menta','mancha-pessego','lista-trabalho','lista-saude','lista-pessoal','lista-habitos'];
   const cores = document.getElementById('cores');
   const desenhar = () => {
     cores.replaceChildren();

@@ -1,14 +1,16 @@
-/* Linha de lista: item de uma lista de itens (nota, livro, pessoa, ajuste).
+/* Linha de lista: item de uma lista agrupada (tarefa, nota, livro, pessoa, ajuste).
    <ul class="ro-lista">
      <li><a class="ro-linha" href="…">
-       <span class="ro-linha__inicio">(ícone, avatar ou capa)</span>
+       <span class="ro-linha__inicio">(ícone, avatar, capa ou .ro-check)</span>
        <span class="ro-linha__corpo"><span class="ro-linha__titulo">Torto Arado</span><span class="ro-linha__sub">Itamar Vieira Junior · 2019</span></span>
        <span class="ro-linha__fim">(selo, hora ou seta)</span>
      </a></li>
    </ul>
-   Serve em <a>, <button> ou <div>. Altura mínima de 56 px (cabe dois níveis de texto); separadas por filete, sem cartão. */
+   Serve em <a>, <button> ou <div>. Altura mínima de 56 px (cabe dois níveis de texto); separadas por filete fino.
+   A lista agrupada vai dentro de um cartão de vidro: <ul class="ro-lista ro-cartao ro-cartao--lista">.
+   Concluída: .ro-linha--feita risca o título em --ro-texto-feito. */
 .ro-lista { margin: 0; padding: 0; list-style: none; }
-.ro-lista > li + li { border-top: 1px solid var(--ro-borda); }
+.ro-lista > li + li { border-top: 0.5px solid var(--ro-borda); }
 .ro-linha {
   display: flex;
   align-items: center;
@@ -19,7 +21,7 @@
   border: 0;
   background: none;
   color: var(--ro-texto);
-  font: 400 16px/1.3 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   text-align: left;
   text-decoration: none;
   box-sizing: border-box;
@@ -27,8 +29,10 @@
 }
 a.ro-linha, button.ro-linha { cursor: pointer; }
 a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
-.ro-linha:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; border-radius: var(--ro-raio-campo); }
+.ro-linha:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; border-radius: var(--ro-raio-campo); }
 .ro-linha__inicio, .ro-linha__fim { flex: none; display: inline-flex; align-items: center; color: var(--ro-apoio); }
-.ro-linha__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ro-linha__titulo { font-weight: 700; overflow-wrap: anywhere; }
-.ro-linha__sub { font: 400 12px/1.3 var(--ro-fonte-mono); color: var(--ro-apoio); overflow-wrap: anywhere; }
+.ro-linha__fim { font-size: var(--ro-tam-rotulo); }
+.ro-linha__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ro-linha__titulo { font-weight: 400; overflow-wrap: anywhere; }
+.ro-linha__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); overflow-wrap: anywhere; }
+.ro-linha--feita .ro-linha__titulo { color: var(--ro-texto-feito); text-decoration: line-through; }

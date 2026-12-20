@@ -1,0 +1,5 @@
+/* Ícone: os SVG de icone() (rochedo/icones.js) levam a classe .ro-icone.
+   Traço de 2 px com pontas e junções arredondadas, na cor do texto. Tamanhos: 20 em botões, 22 na barra, 18 ao lado de texto.
+   Ícone sozinho é decorativo: o rótulo vai no botão (aria-label). */
+.ro-icone { flex: none; }
+.ro-icone * { stroke-width: 2px; }

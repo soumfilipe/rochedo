@@ -1,0 +1,28 @@
+/* Vidro: a superfície translúcida, para quando nenhum componente pronto serve (painel, coluna lateral, leitor).
+   <section class="ro-vidro">…</section>            cartões e listas (desfoque 24, sombra leve)
+   <div class="ro-vidro ro-vidro--forte">…</div>    o que flutua: menus, painéis sobre conteúdo
+   <div class="ro-vidro ro-vidro--barra">…</div>    barras em pílula (desfoque 30)
+   Raio: --ro-raio-card por padrão; ro-vidro--painel usa --ro-raio-painel. Sem padding: quem usa decide.
+   Com "reduzir transparência" vira a superfície sólida; com "aumentar contraste" ganha borda forte. */
+.ro-vidro {
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-card);
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  box-shadow: var(--ro-sombra-vidro);
+  color: var(--ro-texto);
+}
+.ro-vidro--forte { background: var(--ro-vidro-forte); box-shadow: var(--ro-sombra-flutua); }
+.ro-vidro--barra {
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
+  border-radius: var(--ro-raio-pilula);
+}
+.ro-vidro--painel { border-radius: var(--ro-raio-painel); }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-vidro { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .ro-vidro { border-color: var(--ro-borda-forte); } }

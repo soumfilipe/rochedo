@@ -1,11 +1,11 @@
 /* Seletor: o <select> nativo com a cara do Rochedo. Em celular o sistema abre a roleta própria,
    que é o melhor controle para escolher um valor entre muitos.
    <label class="ro-campo">
-     <span class="ro-campo__rotulo">objetivo</span>
-     <select class="ro-seletor"><option>nenhum</option>…</select>
+     <span class="ro-campo__rotulo">Objetivo</span>
+     <select class="ro-seletor"><option>Nenhum</option>…</select>
    </label>
    Variação --compacto: largura do conteúdo, para entrar numa frase ("[3] vezes por semana").
-   Poucas opções (até 4) e todas importantes: use chips (radio), que mostram tudo de uma vez. */
+   Poucas opções (até 4) e todas importantes: use chips (radio) ou .ro-abas, que mostram tudo de uma vez. */
 .ro-seletor {
   -webkit-appearance: none;
   appearance: none;
@@ -22,12 +22,13 @@
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
   color: var(--ro-texto);
-  font: 400 16px/1.4 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   text-overflow: ellipsis;
   box-sizing: border-box;
   cursor: pointer;
 }
-.ro-seletor:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
+.ro-seletor:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
 .ro-seletor[aria-invalid='true'] { border-color: var(--ro-perigo); }
 .ro-seletor:disabled { opacity: 0.55; cursor: default; }
 .ro-seletor--compacto { width: auto; min-width: 72px; }
+@media (prefers-contrast: more) { .ro-seletor { border-color: var(--ro-borda-forte); } }

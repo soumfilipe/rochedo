@@ -1,36 +1,31 @@
-/* Rochedo 0.14.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
-/* Rochedo — tokens. Tema escuro é o padrão; o claro vem pela preferência do sistema
-   ou forçado com <html data-tema="claro"> / <html data-tema="escuro">. */
+/* Rochedo 1.0.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
+/* Rochedo 1.0 — tokens no visual Vidro: camadas de vidro translúcido sobre um fundo de cor suave.
+   O tema segue o sistema (claro ou escuro). Para forçar: <html data-tema="claro"> ou <html data-tema="escuro">.
+   Os nomes de antes do 1.0 continuam valendo (com os valores novos); os que só existem por compatibilidade
+   estão marcados "obsoleto" e saem no 2.0. */
 :root {
-  /* paleta */
-  --ro-noite: #0b0a10;
-  --ro-nevoa: #f4f1fa;
-  --ro-roxo: #b994ff;
-  --ro-profundo: #5b3fd1;
-  --ro-erro: #b3194f;
-  --ro-sucesso: #17714b;
+  /* tipografia: a fonte do sistema (SF Pro nos aparelhos Apple), Inter como alternativa */
+  --ro-fonte: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --ro-fonte-codigo: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace; /* só para código e números tabulares */
+  --ro-fonte-titulo: var(--ro-fonte); /* obsoleto: use --ro-fonte */
+  --ro-fonte-mono: var(--ro-fonte); /* obsoleto: rótulos agora são na fonte do sistema; código usa --ro-fonte-codigo */
 
-  /* papéis (escuro) */
-  --ro-fundo: var(--ro-noite);
-  --ro-superficie: #17151f;
-  --ro-superficie-2: #211e2c;
-  --ro-texto: var(--ro-nevoa);
-  --ro-texto-forte-apoio: #c9c4d8;
-  --ro-apoio: #8d88a0;
-  --ro-borda: #2a2735;
-  --ro-acento: var(--ro-roxo);
-  --ro-sobre-acento: var(--ro-noite);
-  --ro-foco: var(--ro-roxo);
-  --ro-perigo: #ff7aa8; /* texto de erro legível sobre fundo escuro (o #b3194f puro não passa 4,5:1 ali) */
+  /* escala de texto (a do iOS) */
+  --ro-tam-micro: 11px; /* caption-2: nomes da barra de abas, contadores */
+  --ro-tam-rotulo: 13px; /* footnote e eyebrow: rótulos, horários, metadados */
+  --ro-tam-pequeno: 15px; /* subhead: botões, ajuda */
+  --ro-tam-callout: 16px; /* posts e itens de feed */
+  --ro-tam-corpo: 17px; /* body: texto principal e campos (nunca menos de 16 nos campos: o iOS dá zoom) */
+  --ro-tam-destaque: 20px; /* title-3: seções */
+  --ro-tam-titulo-2: 22px; /* título de painel */
+  --ro-tam-titulo: 34px; /* large-title: título de tela */
 
-  /* tipografia */
-  --ro-fonte-titulo: 'Bricolage Grotesque', system-ui, sans-serif;
-  --ro-fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* forma e toque */
-  --ro-raio-card: 22px;
-  --ro-raio-campo: 14px;
-  --ro-raio-pilula: 999px;
+  /* forma */
+  --ro-raio-pequeno: 8px;
+  --ro-raio-campo: 12px; /* peças pequenas, campos */
+  --ro-raio-card: 22px; /* listas e cartões */
+  --ro-raio-painel: 28px; /* posts, painéis, folha */
+  --ro-raio-pilula: 9999px;
   --ro-alvo: 44px; /* altura mínima de qualquer alvo de toque */
 
   /* espaçamento (passo de 4 px; use estes em vez de números soltos) */
@@ -41,50 +36,176 @@
   --ro-espaco-5: 24px;
   --ro-espaco-6: 32px;
 
-  /* escala de texto */
-  --ro-tam-micro: 11px; /* nomes da barra, contadores */
-  --ro-tam-rotulo: 12px; /* rótulos em mono */
-  --ro-tam-pequeno: 13px; /* ajuda, subtítulos, botões */
-  --ro-tam-corpo: 16px; /* texto corrido e campos (nunca menos nos campos: o iOS dá zoom) */
-  --ro-tam-destaque: 20px;
-  --ro-tam-titulo: 44px; /* título de tela */
+  /* vidro */
+  --ro-desfoque: blur(24px) saturate(180%); /* cartões e listas */
+  --ro-desfoque-barra: blur(30px) saturate(200%); /* barras e o que flutua */
+  --ro-mancha-opacidade: 0.7;
 
   /* movimento */
   --ro-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ro-rapido: 150ms;
   --ro-medio: 300ms;
 
+  /* papéis (claro) */
+  --ro-fundo: #eceef7;
+  --ro-superficie: #f7f7fb; /* sólida: troca o vidro com "reduzir transparência" e fica sob campos */
+  --ro-superficie-2: #e4e4ee; /* sólida um tom abaixo: selos, esqueleto, toque */
+  --ro-vidro: rgba(255, 255, 255, 0.55);
+  --ro-vidro-forte: rgba(255, 255, 255, 0.68);
+  --ro-vidro-borda: rgba(255, 255, 255, 0.75);
+  --ro-texto: #1c1c1e;
+  --ro-texto-forte-apoio: #3a3a40;
+  --ro-apoio: #4a4a52;
+  --ro-texto-feito: #6c6c74; /* tarefa concluída */
+  --ro-borda: rgba(60, 60, 67, 0.14); /* filete entre linhas e contorno discreto */
+  --ro-borda-forte: rgba(60, 60, 67, 0.45); /* contorno de controle e de "aumentar contraste" */
+  --ro-preenchimento: rgba(118, 118, 128, 0.14); /* trilho do controle segmentado, botão quieto tocado */
+  --ro-preenchimento-leve: rgba(118, 118, 128, 0.1);
+  --ro-trilho: rgba(60, 60, 67, 0.12); /* fundo da barra de progresso */
+  --ro-anel: #8a8a93; /* círculo de concluir vazio, borda da caixa */
+  --ro-polegar: #ffffff; /* item escolhido do controle segmentado */
+  --ro-interruptor-desligado: rgba(120, 120, 128, 0.32);
+  --ro-acento: #5b3ee0; /* texto, ícones e preenchimentos com --ro-sobre-acento */
+  --ro-sobre-acento: #ffffff;
+  --ro-acento-cheio: #7452f5; /* botão principal, fab, círculo feito (texto em --ro-sobre-acento-cheio) */
+  --ro-sobre-acento-cheio: #ffffff;
+  --ro-acento-suave: rgba(124, 92, 255, 0.14); /* fundo do item atual */
+  --ro-acento-suave-forte: rgba(124, 92, 255, 0.26);
+  --ro-acento-borda: rgba(255, 255, 255, 0.35);
+  --ro-foco: #5b3ee0;
+  --ro-sucesso: #18794e; /* texto e ícone de sucesso */
+  --ro-sucesso-cheio: #34c759; /* só na chave ligada */
+  --ro-perigo: #c4262c; /* texto de erro */
+  --ro-perigo-cheio: #d93036; /* selo de notificação */
+  --ro-alerta-suave: rgba(245, 158, 11, 0.16); /* aviso de conteúdo */
+  --ro-alerta: #5c3a00;
+  --ro-favorito: #f5b93d;
+  --ro-favorito-texto: #a16207;
+  --ro-bandeira: #c2410c; /* prioridade */
+  --ro-mancha-violeta: #a78bfa;
+  --ro-mancha-ceu: #5ec8f2;
+  --ro-mancha-rosa: #fda4af;
+  --ro-mancha-menta: #86efac;
+  --ro-mancha-pessego: #fdba74;
+  --ro-lista-trabalho: #2563eb;
+  --ro-lista-saude: #15803d;
+  --ro-lista-pessoal: #f59e0b;
+  --ro-lista-habitos: #db2777;
+  --ro-sombra-vidro: 0 8px 32px rgba(20, 20, 60, 0.08);
+  --ro-sombra-flutua: 0 10px 40px rgba(20, 20, 60, 0.18);
+  --ro-sombra-acento: 0 10px 30px rgba(116, 82, 245, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --ro-sombra-polegar: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  /* obsoletos: paleta crua de antes do 1.0 */
+  --ro-noite: #0d0e1a;
+  --ro-nevoa: #f5f5f7;
+  --ro-roxo: #b9a6ff;
+  --ro-profundo: #5b3ee0;
+  --ro-erro: #d93036;
+
+  color-scheme: light;
+}
+
+/* papéis (escuro) — repetidos de propósito: CSS não permite reaproveitar um bloco entre @media e atributo */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --ro-fundo: #0d0e1a;
+    --ro-superficie: #1e1e2c;
+    --ro-superficie-2: #2a2a3a;
+    --ro-vidro: rgba(44, 44, 64, 0.5);
+    --ro-vidro-forte: rgba(36, 36, 54, 0.72);
+    --ro-vidro-borda: rgba(255, 255, 255, 0.14);
+    --ro-texto: #f5f5f7;
+    --ro-texto-forte-apoio: #d4d4dc;
+    --ro-apoio: #b4b4c0;
+    --ro-texto-feito: #8e8e9a;
+    --ro-borda: rgba(255, 255, 255, 0.1);
+    --ro-borda-forte: rgba(255, 255, 255, 0.4);
+    --ro-preenchimento: rgba(118, 118, 128, 0.28);
+    --ro-preenchimento-leve: rgba(118, 118, 128, 0.18);
+    --ro-trilho: rgba(255, 255, 255, 0.14);
+    --ro-anel: #8e8e9a;
+    --ro-polegar: rgba(255, 255, 255, 0.16);
+    --ro-interruptor-desligado: rgba(120, 120, 128, 0.4);
+    --ro-acento: #b9a6ff;
+    --ro-sobre-acento: #0d0e1a;
+    --ro-acento-suave: rgba(139, 110, 255, 0.24);
+    --ro-acento-suave-forte: rgba(139, 110, 255, 0.38);
+    --ro-acento-borda: rgba(255, 255, 255, 0.22);
+    --ro-foco: #b9a6ff;
+    --ro-sucesso: #4ade80;
+    --ro-sucesso-cheio: #30d158;
+    --ro-perigo: #ff7a7f;
+    --ro-alerta-suave: rgba(245, 158, 11, 0.2);
+    --ro-alerta: #fcd38a;
+    --ro-favorito-texto: #f5c35b;
+    --ro-bandeira: #ff8a4c;
+    --ro-mancha-violeta: #5b3fd1;
+    --ro-mancha-ceu: #1e6b8f;
+    --ro-mancha-rosa: #8f3048;
+    --ro-mancha-menta: #1f7a45;
+    --ro-mancha-pessego: #8f4a16;
+    --ro-lista-trabalho: #60a5fa;
+    --ro-lista-saude: #4ade80;
+    --ro-lista-pessoal: #fbbf24;
+    --ro-lista-habitos: #f472b6;
+    --ro-sombra-vidro: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --ro-sombra-flutua: 0 10px 40px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-tema='escuro'] {
+  --ro-fundo: #0d0e1a;
+  --ro-superficie: #1e1e2c;
+  --ro-superficie-2: #2a2a3a;
+  --ro-vidro: rgba(44, 44, 64, 0.5);
+  --ro-vidro-forte: rgba(36, 36, 54, 0.72);
+  --ro-vidro-borda: rgba(255, 255, 255, 0.14);
+  --ro-texto: #f5f5f7;
+  --ro-texto-forte-apoio: #d4d4dc;
+  --ro-apoio: #b4b4c0;
+  --ro-texto-feito: #8e8e9a;
+  --ro-borda: rgba(255, 255, 255, 0.1);
+  --ro-borda-forte: rgba(255, 255, 255, 0.4);
+  --ro-preenchimento: rgba(118, 118, 128, 0.28);
+  --ro-preenchimento-leve: rgba(118, 118, 128, 0.18);
+  --ro-trilho: rgba(255, 255, 255, 0.14);
+  --ro-anel: #8e8e9a;
+  --ro-polegar: rgba(255, 255, 255, 0.16);
+  --ro-interruptor-desligado: rgba(120, 120, 128, 0.4);
+  --ro-acento: #b9a6ff;
+  --ro-sobre-acento: #0d0e1a;
+  --ro-acento-suave: rgba(139, 110, 255, 0.24);
+  --ro-acento-suave-forte: rgba(139, 110, 255, 0.38);
+  --ro-acento-borda: rgba(255, 255, 255, 0.22);
+  --ro-foco: #b9a6ff;
+  --ro-sucesso: #4ade80;
+  --ro-sucesso-cheio: #30d158;
+  --ro-perigo: #ff7a7f;
+  --ro-alerta-suave: rgba(245, 158, 11, 0.2);
+  --ro-alerta: #fcd38a;
+  --ro-favorito-texto: #f5c35b;
+  --ro-bandeira: #ff8a4c;
+  --ro-mancha-violeta: #5b3fd1;
+  --ro-mancha-ceu: #1e6b8f;
+  --ro-mancha-rosa: #8f3048;
+  --ro-mancha-menta: #1f7a45;
+  --ro-mancha-pessego: #8f4a16;
+  --ro-lista-trabalho: #60a5fa;
+  --ro-lista-saude: #4ade80;
+  --ro-lista-pessoal: #fbbf24;
+  --ro-lista-habitos: #f472b6;
+  --ro-sombra-vidro: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --ro-sombra-flutua: 0 10px 40px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
-/* papéis (claro) — repetidos de propósito: CSS não permite reaproveitar um bloco entre @media e atributo */
-@media (prefers-color-scheme: light) {
-  :root:not([data-tema='escuro']) {
-    --ro-fundo: var(--ro-nevoa);
-    --ro-superficie: #ffffff;
-    --ro-superficie-2: #ebe7f5;
-    --ro-texto: var(--ro-noite);
-    --ro-texto-forte-apoio: #3d3850;
-    --ro-apoio: #6b6680;
-    --ro-borda: #d9d3ea;
-    --ro-acento: var(--ro-profundo);
-    --ro-sobre-acento: var(--ro-nevoa);
-    --ro-foco: var(--ro-profundo);
-    --ro-perigo: var(--ro-erro);
-    color-scheme: light;
+/* Aumentar contraste: bordas mais fortes e texto de apoio mais escuro/claro */
+@media (prefers-contrast: more) {
+  /* :root repetido ganha dos blocos de tema acima */
+  :root:root:root {
+    --ro-borda: var(--ro-borda-forte);
+    --ro-vidro-borda: var(--ro-borda-forte);
+    --ro-apoio: var(--ro-texto-forte-apoio);
   }
-}
-:root[data-tema='claro'] {
-  --ro-fundo: var(--ro-nevoa);
-  --ro-superficie: #ffffff;
-  --ro-superficie-2: #ebe7f5;
-  --ro-texto: var(--ro-noite);
-  --ro-texto-forte-apoio: #3d3850;
-  --ro-apoio: #6b6680;
-  --ro-borda: #d9d3ea;
-  --ro-acento: var(--ro-profundo);
-  --ro-sobre-acento: var(--ro-nevoa);
-  --ro-foco: var(--ro-profundo);
-  --ro-perigo: var(--ro-erro);
-  color-scheme: light;
 }

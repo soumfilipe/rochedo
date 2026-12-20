@@ -1,43 +1,31 @@
-/* Rochedo 0.14.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
-/* Bricolage Grotesque (títulos e texto) e JetBrains Mono (rótulos, handles, horários), licença OFL. */
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/bricolage-grotesque-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 700; font-display: swap; src: url('fontes/bricolage-grotesque-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800; font-display: swap; src: url('fontes/bricolage-grotesque-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/jetbrains-mono-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('fontes/jetbrains-mono-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
-/* Rochedo — tokens. Tema escuro é o padrão; o claro vem pela preferência do sistema
-   ou forçado com <html data-tema="claro"> / <html data-tema="escuro">. */
+/* Rochedo 1.0.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
+/* Rochedo 1.0 — tokens no visual Vidro: camadas de vidro translúcido sobre um fundo de cor suave.
+   O tema segue o sistema (claro ou escuro). Para forçar: <html data-tema="claro"> ou <html data-tema="escuro">.
+   Os nomes de antes do 1.0 continuam valendo (com os valores novos); os que só existem por compatibilidade
+   estão marcados "obsoleto" e saem no 2.0. */
 :root {
-  /* paleta */
-  --ro-noite: #0b0a10;
-  --ro-nevoa: #f4f1fa;
-  --ro-roxo: #b994ff;
-  --ro-profundo: #5b3fd1;
-  --ro-erro: #b3194f;
-  --ro-sucesso: #17714b;
+  /* tipografia: a fonte do sistema (SF Pro nos aparelhos Apple), Inter como alternativa */
+  --ro-fonte: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --ro-fonte-codigo: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace; /* só para código e números tabulares */
+  --ro-fonte-titulo: var(--ro-fonte); /* obsoleto: use --ro-fonte */
+  --ro-fonte-mono: var(--ro-fonte); /* obsoleto: rótulos agora são na fonte do sistema; código usa --ro-fonte-codigo */
 
-  /* papéis (escuro) */
-  --ro-fundo: var(--ro-noite);
-  --ro-superficie: #17151f;
-  --ro-superficie-2: #211e2c;
-  --ro-texto: var(--ro-nevoa);
-  --ro-texto-forte-apoio: #c9c4d8;
-  --ro-apoio: #8d88a0;
-  --ro-borda: #2a2735;
-  --ro-acento: var(--ro-roxo);
-  --ro-sobre-acento: var(--ro-noite);
-  --ro-foco: var(--ro-roxo);
-  --ro-perigo: #ff7aa8; /* texto de erro legível sobre fundo escuro (o #b3194f puro não passa 4,5:1 ali) */
+  /* escala de texto (a do iOS) */
+  --ro-tam-micro: 11px; /* caption-2: nomes da barra de abas, contadores */
+  --ro-tam-rotulo: 13px; /* footnote e eyebrow: rótulos, horários, metadados */
+  --ro-tam-pequeno: 15px; /* subhead: botões, ajuda */
+  --ro-tam-callout: 16px; /* posts e itens de feed */
+  --ro-tam-corpo: 17px; /* body: texto principal e campos (nunca menos de 16 nos campos: o iOS dá zoom) */
+  --ro-tam-destaque: 20px; /* title-3: seções */
+  --ro-tam-titulo-2: 22px; /* título de painel */
+  --ro-tam-titulo: 34px; /* large-title: título de tela */
 
-  /* tipografia */
-  --ro-fonte-titulo: 'Bricolage Grotesque', system-ui, sans-serif;
-  --ro-fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* forma e toque */
-  --ro-raio-card: 22px;
-  --ro-raio-campo: 14px;
-  --ro-raio-pilula: 999px;
+  /* forma */
+  --ro-raio-pequeno: 8px;
+  --ro-raio-campo: 12px; /* peças pequenas, campos */
+  --ro-raio-card: 22px; /* listas e cartões */
+  --ro-raio-painel: 28px; /* posts, painéis, folha */
+  --ro-raio-pilula: 9999px;
   --ro-alvo: 44px; /* altura mínima de qualquer alvo de toque */
 
   /* espaçamento (passo de 4 px; use estes em vez de números soltos) */
@@ -48,68 +36,195 @@
   --ro-espaco-5: 24px;
   --ro-espaco-6: 32px;
 
-  /* escala de texto */
-  --ro-tam-micro: 11px; /* nomes da barra, contadores */
-  --ro-tam-rotulo: 12px; /* rótulos em mono */
-  --ro-tam-pequeno: 13px; /* ajuda, subtítulos, botões */
-  --ro-tam-corpo: 16px; /* texto corrido e campos (nunca menos nos campos: o iOS dá zoom) */
-  --ro-tam-destaque: 20px;
-  --ro-tam-titulo: 44px; /* título de tela */
+  /* vidro */
+  --ro-desfoque: blur(24px) saturate(180%); /* cartões e listas */
+  --ro-desfoque-barra: blur(30px) saturate(200%); /* barras e o que flutua */
+  --ro-mancha-opacidade: 0.7;
 
   /* movimento */
   --ro-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ro-rapido: 150ms;
   --ro-medio: 300ms;
 
-  color-scheme: dark;
-}
+  /* papéis (claro) */
+  --ro-fundo: #eceef7;
+  --ro-superficie: #f7f7fb; /* sólida: troca o vidro com "reduzir transparência" e fica sob campos */
+  --ro-superficie-2: #e4e4ee; /* sólida um tom abaixo: selos, esqueleto, toque */
+  --ro-vidro: rgba(255, 255, 255, 0.55);
+  --ro-vidro-forte: rgba(255, 255, 255, 0.68);
+  --ro-vidro-borda: rgba(255, 255, 255, 0.75);
+  --ro-texto: #1c1c1e;
+  --ro-texto-forte-apoio: #3a3a40;
+  --ro-apoio: #4a4a52;
+  --ro-texto-feito: #6c6c74; /* tarefa concluída */
+  --ro-borda: rgba(60, 60, 67, 0.14); /* filete entre linhas e contorno discreto */
+  --ro-borda-forte: rgba(60, 60, 67, 0.45); /* contorno de controle e de "aumentar contraste" */
+  --ro-preenchimento: rgba(118, 118, 128, 0.14); /* trilho do controle segmentado, botão quieto tocado */
+  --ro-preenchimento-leve: rgba(118, 118, 128, 0.1);
+  --ro-trilho: rgba(60, 60, 67, 0.12); /* fundo da barra de progresso */
+  --ro-anel: #8a8a93; /* círculo de concluir vazio, borda da caixa */
+  --ro-polegar: #ffffff; /* item escolhido do controle segmentado */
+  --ro-interruptor-desligado: rgba(120, 120, 128, 0.32);
+  --ro-acento: #5b3ee0; /* texto, ícones e preenchimentos com --ro-sobre-acento */
+  --ro-sobre-acento: #ffffff;
+  --ro-acento-cheio: #7452f5; /* botão principal, fab, círculo feito (texto em --ro-sobre-acento-cheio) */
+  --ro-sobre-acento-cheio: #ffffff;
+  --ro-acento-suave: rgba(124, 92, 255, 0.14); /* fundo do item atual */
+  --ro-acento-suave-forte: rgba(124, 92, 255, 0.26);
+  --ro-acento-borda: rgba(255, 255, 255, 0.35);
+  --ro-foco: #5b3ee0;
+  --ro-sucesso: #18794e; /* texto e ícone de sucesso */
+  --ro-sucesso-cheio: #34c759; /* só na chave ligada */
+  --ro-perigo: #c4262c; /* texto de erro */
+  --ro-perigo-cheio: #d93036; /* selo de notificação */
+  --ro-alerta-suave: rgba(245, 158, 11, 0.16); /* aviso de conteúdo */
+  --ro-alerta: #5c3a00;
+  --ro-favorito: #f5b93d;
+  --ro-favorito-texto: #a16207;
+  --ro-bandeira: #c2410c; /* prioridade */
+  --ro-mancha-violeta: #a78bfa;
+  --ro-mancha-ceu: #5ec8f2;
+  --ro-mancha-rosa: #fda4af;
+  --ro-mancha-menta: #86efac;
+  --ro-mancha-pessego: #fdba74;
+  --ro-lista-trabalho: #2563eb;
+  --ro-lista-saude: #15803d;
+  --ro-lista-pessoal: #f59e0b;
+  --ro-lista-habitos: #db2777;
+  --ro-sombra-vidro: 0 8px 32px rgba(20, 20, 60, 0.08);
+  --ro-sombra-flutua: 0 10px 40px rgba(20, 20, 60, 0.18);
+  --ro-sombra-acento: 0 10px 30px rgba(116, 82, 245, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --ro-sombra-polegar: 0 2px 8px rgba(0, 0, 0, 0.12);
 
-/* papéis (claro) — repetidos de propósito: CSS não permite reaproveitar um bloco entre @media e atributo */
-@media (prefers-color-scheme: light) {
-  :root:not([data-tema='escuro']) {
-    --ro-fundo: var(--ro-nevoa);
-    --ro-superficie: #ffffff;
-    --ro-superficie-2: #ebe7f5;
-    --ro-texto: var(--ro-noite);
-    --ro-texto-forte-apoio: #3d3850;
-    --ro-apoio: #6b6680;
-    --ro-borda: #d9d3ea;
-    --ro-acento: var(--ro-profundo);
-    --ro-sobre-acento: var(--ro-nevoa);
-    --ro-foco: var(--ro-profundo);
-    --ro-perigo: var(--ro-erro);
-    color-scheme: light;
-  }
-}
-:root[data-tema='claro'] {
-  --ro-fundo: var(--ro-nevoa);
-  --ro-superficie: #ffffff;
-  --ro-superficie-2: #ebe7f5;
-  --ro-texto: var(--ro-noite);
-  --ro-texto-forte-apoio: #3d3850;
-  --ro-apoio: #6b6680;
-  --ro-borda: #d9d3ea;
-  --ro-acento: var(--ro-profundo);
-  --ro-sobre-acento: var(--ro-nevoa);
-  --ro-foco: var(--ro-profundo);
-  --ro-perigo: var(--ro-erro);
+  /* obsoletos: paleta crua de antes do 1.0 */
+  --ro-noite: #0d0e1a;
+  --ro-nevoa: #f5f5f7;
+  --ro-roxo: #b9a6ff;
+  --ro-profundo: #5b3ee0;
+  --ro-erro: #d93036;
+
   color-scheme: light;
 }
 
-/* Abas — navegação entre vistas irmãs de uma mesma tela.
+/* papéis (escuro) — repetidos de propósito: CSS não permite reaproveitar um bloco entre @media e atributo */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --ro-fundo: #0d0e1a;
+    --ro-superficie: #1e1e2c;
+    --ro-superficie-2: #2a2a3a;
+    --ro-vidro: rgba(44, 44, 64, 0.5);
+    --ro-vidro-forte: rgba(36, 36, 54, 0.72);
+    --ro-vidro-borda: rgba(255, 255, 255, 0.14);
+    --ro-texto: #f5f5f7;
+    --ro-texto-forte-apoio: #d4d4dc;
+    --ro-apoio: #b4b4c0;
+    --ro-texto-feito: #8e8e9a;
+    --ro-borda: rgba(255, 255, 255, 0.1);
+    --ro-borda-forte: rgba(255, 255, 255, 0.4);
+    --ro-preenchimento: rgba(118, 118, 128, 0.28);
+    --ro-preenchimento-leve: rgba(118, 118, 128, 0.18);
+    --ro-trilho: rgba(255, 255, 255, 0.14);
+    --ro-anel: #8e8e9a;
+    --ro-polegar: rgba(255, 255, 255, 0.16);
+    --ro-interruptor-desligado: rgba(120, 120, 128, 0.4);
+    --ro-acento: #b9a6ff;
+    --ro-sobre-acento: #0d0e1a;
+    --ro-acento-suave: rgba(139, 110, 255, 0.24);
+    --ro-acento-suave-forte: rgba(139, 110, 255, 0.38);
+    --ro-acento-borda: rgba(255, 255, 255, 0.22);
+    --ro-foco: #b9a6ff;
+    --ro-sucesso: #4ade80;
+    --ro-sucesso-cheio: #30d158;
+    --ro-perigo: #ff7a7f;
+    --ro-alerta-suave: rgba(245, 158, 11, 0.2);
+    --ro-alerta: #fcd38a;
+    --ro-favorito-texto: #f5c35b;
+    --ro-bandeira: #ff8a4c;
+    --ro-mancha-violeta: #5b3fd1;
+    --ro-mancha-ceu: #1e6b8f;
+    --ro-mancha-rosa: #8f3048;
+    --ro-mancha-menta: #1f7a45;
+    --ro-mancha-pessego: #8f4a16;
+    --ro-lista-trabalho: #60a5fa;
+    --ro-lista-saude: #4ade80;
+    --ro-lista-pessoal: #fbbf24;
+    --ro-lista-habitos: #f472b6;
+    --ro-sombra-vidro: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --ro-sombra-flutua: 0 10px 40px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-tema='escuro'] {
+  --ro-fundo: #0d0e1a;
+  --ro-superficie: #1e1e2c;
+  --ro-superficie-2: #2a2a3a;
+  --ro-vidro: rgba(44, 44, 64, 0.5);
+  --ro-vidro-forte: rgba(36, 36, 54, 0.72);
+  --ro-vidro-borda: rgba(255, 255, 255, 0.14);
+  --ro-texto: #f5f5f7;
+  --ro-texto-forte-apoio: #d4d4dc;
+  --ro-apoio: #b4b4c0;
+  --ro-texto-feito: #8e8e9a;
+  --ro-borda: rgba(255, 255, 255, 0.1);
+  --ro-borda-forte: rgba(255, 255, 255, 0.4);
+  --ro-preenchimento: rgba(118, 118, 128, 0.28);
+  --ro-preenchimento-leve: rgba(118, 118, 128, 0.18);
+  --ro-trilho: rgba(255, 255, 255, 0.14);
+  --ro-anel: #8e8e9a;
+  --ro-polegar: rgba(255, 255, 255, 0.16);
+  --ro-interruptor-desligado: rgba(120, 120, 128, 0.4);
+  --ro-acento: #b9a6ff;
+  --ro-sobre-acento: #0d0e1a;
+  --ro-acento-suave: rgba(139, 110, 255, 0.24);
+  --ro-acento-suave-forte: rgba(139, 110, 255, 0.38);
+  --ro-acento-borda: rgba(255, 255, 255, 0.22);
+  --ro-foco: #b9a6ff;
+  --ro-sucesso: #4ade80;
+  --ro-sucesso-cheio: #30d158;
+  --ro-perigo: #ff7a7f;
+  --ro-alerta-suave: rgba(245, 158, 11, 0.2);
+  --ro-alerta: #fcd38a;
+  --ro-favorito-texto: #f5c35b;
+  --ro-bandeira: #ff8a4c;
+  --ro-mancha-violeta: #5b3fd1;
+  --ro-mancha-ceu: #1e6b8f;
+  --ro-mancha-rosa: #8f3048;
+  --ro-mancha-menta: #1f7a45;
+  --ro-mancha-pessego: #8f4a16;
+  --ro-lista-trabalho: #60a5fa;
+  --ro-lista-saude: #4ade80;
+  --ro-lista-pessoal: #fbbf24;
+  --ro-lista-habitos: #f472b6;
+  --ro-sombra-vidro: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --ro-sombra-flutua: 0 10px 40px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+/* Aumentar contraste: bordas mais fortes e texto de apoio mais escuro/claro */
+@media (prefers-contrast: more) {
+  /* :root repetido ganha dos blocos de tema acima */
+  :root:root:root {
+    --ro-borda: var(--ro-borda-forte);
+    --ro-vidro-borda: var(--ro-borda-forte);
+    --ro-apoio: var(--ro-texto-forte-apoio);
+  }
+}
+
+/* Abas — navegação entre vistas irmãs de uma mesma tela, no formato de controle segmentado.
    Marcação: <nav class="ro-abas"> com <a>, <button> ou qualquer filho; a atual leva
    aria-current="page", aria-selected="true" ou a classe .ativa.
    Modificador .ro-abas--cheia: poucas abas dividem a largura toda.
-   Se os itens não couberem, só o trilho rola na horizontal; o JS do projeto traz a aba atual para a vista. */
+   Se os itens não couberem, só o trilho rola na horizontal; o JS do projeto traz a aba atual para a vista.
+   Trilho de 42 px com itens de 36 px: o toque vale para o trilho todo (regra dos 44 px com a borda). */
 .ro-abas {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   align-self: flex-start;
   min-width: 0;
   max-width: 100%;
-  padding: 4px;
-  border: 1px solid var(--ro-borda);
-  border-radius: var(--ro-raio-pilula);
+  padding: 3px;
+  border-radius: var(--ro-raio-campo);
+  background: var(--ro-preenchimento);
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -122,33 +237,35 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 16px;
+  padding: 0 14px;
   border: 0;
-  border-radius: var(--ro-raio-pilula);
+  border-radius: 9px;
   background: transparent;
-  color: var(--ro-texto-forte-apoio);
-  font-family: var(--ro-fonte-mono);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--ro-texto);
+  font: 500 14px/1 var(--ro-fonte);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background var(--ro-rapido) var(--ro-easing);
+  -webkit-tap-highlight-color: transparent;
 }
 .ro-abas > [aria-current='page'],
 .ro-abas > [aria-selected='true'],
 .ro-abas > .ativa {
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
+  background: var(--ro-polegar);
+  box-shadow: var(--ro-sombra-polegar);
+  font-weight: 600;
 }
-.ro-abas > * .ro-contagem { opacity: 0.75; font-weight: 400; }
+.ro-abas > :focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; }
+.ro-abas > * .ro-contagem { color: var(--ro-apoio); font-weight: 400; }
 .ro-abas--cheia { align-self: stretch; }
 .ro-abas--cheia > * { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .ro-abas > * { transition: none; } }
 
-/* Avatar: imagem de uma pessoa ou conta, quadrada com cantos arredondados.
+/* Avatar: imagem de uma pessoa ou conta, redonda.
    <img class="ro-avatar" src="…" alt="">           (alt vazio quando o nome aparece ao lado)
    <span class="ro-avatar" aria-hidden="true">F</span>   (sem imagem: a inicial)
-   Tamanhos: --pequeno 24px, padrão 44px, --grande 72px. ro-avatar--redondo para círculo. */
+   Tamanhos: --pequeno 24px, padrão 44px, --grande 72px. ro-avatar--quadrado para cantos arredondados (contas de grupo, robôs). */
 .ro-avatar {
   flex: none;
   box-sizing: border-box;
@@ -157,17 +274,19 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  background: var(--ro-superficie-2);
-  color: var(--ro-texto-forte-apoio);
-  font: 700 var(--ro-tam-corpo)/1 var(--ro-fonte-titulo);
+  border-radius: 50%;
+  background: var(--ro-acento-suave);
+  color: var(--ro-acento);
+  font: 600 var(--ro-tam-corpo)/1 var(--ro-fonte);
   text-transform: uppercase;
   object-fit: cover;
   overflow: hidden;
 }
-.ro-avatar--pequeno { width: 24px; height: 24px; border-radius: 6px; font-size: var(--ro-tam-micro); }
-.ro-avatar--grande { width: 72px; height: 72px; border-radius: 16px; font-size: var(--ro-tam-destaque); }
-.ro-avatar--redondo { border-radius: 50%; }
+.ro-avatar--pequeno { width: 24px; height: 24px; font-size: var(--ro-tam-micro); }
+.ro-avatar--grande { width: 72px; height: 72px; font-size: var(--ro-tam-destaque); }
+.ro-avatar--quadrado { border-radius: var(--ro-raio-campo); }
+.ro-avatar--quadrado.ro-avatar--pequeno { border-radius: 6px; }
+.ro-avatar--redondo { border-radius: 50%; } /* obsoleto: redondo já é o padrão */
 
 /* Aviso rápido (toast) — confirma uma ação sem tirar o usuário do lugar.
    Use via aviso() de rochedo/aviso.js. Fica acima da barra inferior, some sozinho,
@@ -176,7 +295,7 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(var(--ro-avisos-base, 84px) + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--ro-avisos-base, var(--ro-barra-altura, 74px)) + env(safe-area-inset-bottom, 0px) + var(--ro-espaco-2));
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -192,13 +311,15 @@
   gap: 12px;
   max-width: min(100%, 420px);
   min-height: var(--ro-alvo);
-  padding: 8px 8px 8px 18px;
-  border: 1px solid var(--ro-borda);
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-superficie-2);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
   color: var(--ro-texto);
-  font: 400 14px/1.3 var(--ro-fonte-titulo);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  font: 500 15px/1.3 var(--ro-fonte);
+  box-shadow: var(--ro-sombra-flutua);
   animation: ro-aviso-entra var(--ro-medio) var(--ro-easing);
 }
 .ro-aviso--erro { border-color: var(--ro-perigo); }
@@ -211,21 +332,23 @@
   padding: 0 14px;
   border: 0;
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
-  font: 700 13px var(--ro-fonte-mono);
+  background: var(--ro-acento-suave);
+  color: var(--ro-acento);
+  font: 600 14px var(--ro-fonte);
   cursor: pointer;
 }
+.ro-aviso__acao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-aviso--saindo { opacity: 0; transform: translateY(8px); transition: opacity var(--ro-rapido), transform var(--ro-rapido); }
 @keyframes ro-aviso-entra { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-transparency: reduce) { .ro-aviso { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { .ro-aviso { animation: none; } .ro-aviso--saindo { transition: none; } }
 
 /* Barra de ações: rodapé de um formulário ou editor, com a ação principal e as secundárias sempre à vista.
    <div class="ro-barra-acoes">
-     <button class="ro-botao ro-botao--quieto">cancelar</button>
-     <button class="ro-botao ro-botao--principal">salvar</button>
+     <button class="ro-botao ro-botao--quieto">Cancelar</button>
+     <button class="ro-botao ro-botao--principal">Salvar</button>
    </div>
-   Fica colada ao fim da tela (sticky) e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela.
+   Fica colada ao fim da tela (sticky), em vidro, e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela.
    ro-barra-acoes--sobre-barra: use em telas que também têm a .ro-barra (navegação inferior). No celular a barra de
    ações para logo acima da navegação, que já cuida da área segura; a partir de 768 px, quando a .ro-barra vira
    --lateral, volta ao fim da tela. Sem navegação inferior, use só .ro-barra-acoes. */
@@ -239,17 +362,17 @@
   justify-content: flex-end;
   gap: var(--ro-espaco-2);
   padding: var(--ro-espaco-3) var(--ro-espaco-4) calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--ro-fundo) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--ro-borda);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  border-top: 1px solid var(--ro-vidro-borda);
 }
 .ro-barra-acoes--fixa { position: fixed; left: 0; right: 0; }
 .ro-barra-acoes > .ro-botao--principal { margin-left: auto; }
 
 /* Acima da .ro-barra no celular; a área segura fica com a navegação, embaixo. */
 .ro-barra-acoes--sobre-barra {
-  bottom: calc(var(--ro-barra-altura, 64px) + env(safe-area-inset-bottom));
+  bottom: calc(var(--ro-barra-altura, 74px) + env(safe-area-inset-bottom));
   padding-bottom: var(--ro-espaco-3);
 }
 /* Mesmo breakpoint de barra.css: a .ro-barra vai para a lateral e a barra de ações volta ao fim da tela. */
@@ -259,83 +382,99 @@
     padding-bottom: calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
   }
 }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-barra-acoes { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 
-/* Barra de navegação inferior, com uma ação central opcional. Cada item é um link; a página atual leva aria-current="page".
+/* Barra de navegação: pílula de vidro flutuante no pé da tela, com até 5 itens e uma ação central opcional.
+   Cada item é um link; a página atual leva aria-current="page".
    <nav class="ro-barra" aria-label="Navegação principal">
      <a class="ro-barra__item" href="/hoje" aria-current="page">
        <span class="ro-barra__icone"><svg …/><span class="ro-barra__contador">3</span></span>
-       <span class="ro-barra__nome">hoje</span>
+       <span class="ro-barra__nome">Hoje</span>
      </a>
-     <button class="ro-barra__acao" aria-label="capturar"><svg …/></button>
+     <button class="ro-barra__acao" aria-label="Capturar"><svg …/></button>
      …
    </nav>
    Reserve o espaço no fim da página com padding-bottom: calc(var(--ro-barra-altura) + env(safe-area-inset-bottom)).
-   ro-barra--lateral: a partir de 768 px vira coluna à esquerda (a ação sobe para o topo). */
-:root { --ro-barra-altura: 64px; }
+   ro-barra--lateral: a partir de 768 px vira painel de vidro à esquerda, com --ro-barra-largura (a ação sobe para o topo);
+   reserve padding-left: var(--ro-barra-largura) no conteúdo. */
+:root {
+  --ro-barra-altura: 74px; /* 62 da pílula + 12 de folga até a borda */
+  --ro-barra-largura: 236px; /* 220 do painel lateral + 16 de margem */
+}
 .ro-barra {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: var(--ro-espaco-3);
+  right: var(--ro-espaco-3);
+  bottom: calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
   z-index: 10;
   box-sizing: border-box;
-  height: calc(var(--ro-barra-altura) + env(safe-area-inset-bottom));
-  padding: 6px var(--ro-espaco-2) env(safe-area-inset-bottom);
+  height: 62px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px;
   display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: color-mix(in srgb, var(--ro-fundo) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--ro-borda);
+  align-items: stretch;
+  gap: 2px;
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-pilula);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
 }
 .ro-barra__item {
   flex: 1;
-  max-width: 96px;
-  min-height: 48px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--ro-espaco-1);
+  gap: 2px;
   padding: 0;
   border: 0;
   background: none;
-  border-radius: 12px;
+  border-radius: var(--ro-raio-pilula);
   color: var(--ro-apoio);
-  font: 400 var(--ro-tam-micro)/1 var(--ro-fonte-mono);
+  font: 500 var(--ro-tam-micro)/13px var(--ro-fonte);
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ro-barra__item[aria-current='page'] { color: var(--ro-acento); font-weight: 700; }
-.ro-barra__item:focus-visible, .ro-barra__acao:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-barra__item[aria-current='page'] { background: var(--ro-acento-suave); color: var(--ro-acento); font-weight: 600; }
+.ro-barra__item:focus-visible, .ro-barra__acao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-barra__icone { position: relative; display: flex; }
 .ro-barra__contador {
   position: absolute;
-  top: -6px;
+  top: -5px;
   left: 14px;
   min-width: 18px;
   height: 18px;
   box-sizing: border-box;
-  padding: 0 5px;
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid var(--ro-superficie);
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
-  font: 700 10px/1 var(--ro-fonte-mono);
+  background: var(--ro-perigo-cheio);
+  color: #fff;
+  font: 700 11px/1 var(--ro-fonte);
 }
 .ro-barra__acao {
   flex: none;
-  width: 56px;
-  height: 56px;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 2px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--ro-acento-borda);
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
+  background: var(--ro-acento-cheio);
+  color: var(--ro-sobre-acento-cheio);
+  box-shadow: var(--ro-sombra-acento);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -345,25 +484,44 @@
 .ro-barra__acao:active { transform: scale(0.94); }
 @media (min-width: 768px) {
   .ro-barra--lateral {
-    top: 0;
+    top: var(--ro-espaco-4);
+    bottom: var(--ro-espaco-4);
+    left: var(--ro-espaco-4);
     right: auto;
-    width: 104px;
+    width: 220px;
     height: auto;
-    padding: var(--ro-espaco-6) 0;
+    max-width: none;
+    margin: 0;
+    padding: var(--ro-espaco-5) var(--ro-espaco-3);
     flex-direction: column;
+    gap: 2px;
+    border-radius: var(--ro-raio-painel);
+    box-shadow: var(--ro-sombra-vidro);
+  }
+  .ro-barra--lateral .ro-barra__item {
+    flex: none;
+    flex-direction: row;
     justify-content: flex-start;
     gap: var(--ro-espaco-3);
-    border-top: 0;
-    border-right: 1px solid var(--ro-borda);
+    min-height: var(--ro-alvo);
+    padding: 0 12px;
+    border-radius: var(--ro-raio-campo);
+    color: var(--ro-texto);
+    font-size: 15px;
+    line-height: 1.2;
   }
-  .ro-barra--lateral .ro-barra__item { flex: none; width: 72px; max-width: none; }
-  .ro-barra--lateral .ro-barra__acao { order: -1; margin-bottom: var(--ro-espaco-4); }
+  .ro-barra--lateral .ro-barra__item[aria-current='page'] { color: var(--ro-acento); }
+  .ro-barra--lateral .ro-barra__acao { order: -1; align-self: flex-start; margin: 0 0 var(--ro-espaco-4) 4px; }
 }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-barra { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ro-barra__acao { transition: none; } }
 
-/* Botões. Sempre pílula, no mínimo 44 px de alto, rótulo em mono.
-   <button class="ro-botao">           secundário (contorno)
-   <button class="ro-botao ro-botao--principal">   uma ação principal por tela
-   <button class="ro-botao ro-botao--quieto">      terciário: só texto em cor de apoio, sem borda
+/* Botões. Sempre pílula, no mínimo 44 px de alto, rótulo com verbo no infinitivo ("Salvar", "Concluir").
+   <button class="ro-botao">           secundário (vidro)
+   <button class="ro-botao ro-botao--principal">   uma ação principal por área de tela
+   <button class="ro-botao ro-botao--quieto">      terciário: só texto em cor de apoio
    <button class="ro-botao ro-botao--link">        ação em texto na cor de acento
    Sobre fundo de acento (cartão destacado): some ro-botao--invertido ao principal ou ao padrão.
    <button class="ro-botao ro-botao--perigo">      apagar, sair (combine com confirmar.js)
@@ -378,92 +536,121 @@
   padding: 0 18px;
   border: 1px solid var(--ro-borda);
   border-radius: var(--ro-raio-pilula);
-  background: transparent;
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
   color: var(--ro-texto);
-  font: 700 13px/1 var(--ro-fonte-mono);
+  font: 600 var(--ro-tam-pequeno)/1 var(--ro-fonte);
   text-decoration: none;
   white-space: nowrap;
+  box-sizing: border-box;
   cursor: pointer;
-  transition: background var(--ro-rapido) var(--ro-easing), opacity var(--ro-rapido);
+  transition: background var(--ro-rapido) var(--ro-easing), opacity var(--ro-rapido), transform var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
 }
 .ro-botao:active { opacity: 0.8; }
-.ro-botao:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-botao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-botao:disabled, .ro-botao[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
-.ro-botao--principal { background: var(--ro-acento); border-color: var(--ro-acento); color: var(--ro-sobre-acento); }
-.ro-botao--quieto { border-color: transparent; padding: 0 8px; color: var(--ro-apoio); font-weight: 400; }
-.ro-botao--link { border-color: transparent; padding: 0 8px; color: var(--ro-acento); }
-.ro-botao--invertido { border: 2px solid var(--ro-sobre-acento); background: transparent; color: inherit; }
-.ro-botao--invertido.ro-botao--principal { border-color: var(--ro-sobre-acento); background: var(--ro-sobre-acento); color: var(--ro-acento); }
+.ro-botao--principal {
+  background: var(--ro-acento-cheio);
+  border-color: var(--ro-acento-borda);
+  color: var(--ro-sobre-acento-cheio);
+  box-shadow: var(--ro-sombra-acento);
+}
+.ro-botao--quieto, .ro-botao--link {
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-weight: 500;
+}
+.ro-botao--quieto { color: var(--ro-apoio); }
+.ro-botao--link { color: var(--ro-acento); font-weight: 600; }
+.ro-botao--quieto:active, .ro-botao--link:active { background: var(--ro-preenchimento-leve); opacity: 1; }
+.ro-botao--invertido { border: 2px solid var(--ro-sobre-acento-cheio); background: transparent; color: inherit; box-shadow: none; }
+.ro-botao--invertido.ro-botao--principal { border-color: var(--ro-sobre-acento-cheio); background: var(--ro-sobre-acento-cheio); color: var(--ro-acento-cheio); }
 .ro-botao--perigo, .ro-perigo { border-color: var(--ro-perigo); color: var(--ro-perigo); }
 .ro-botao--perigo[data-confirmando] { background: var(--ro-perigo); color: var(--ro-fundo); }
-.ro-botao--icone { width: var(--ro-alvo); padding: 0; }
+.ro-botao--icone { width: var(--ro-alvo); padding: 0; flex: none; }
+.ro-botao--icone.ro-botao--quieto { color: var(--ro-texto); }
 .ro-botao--cheio { display: flex; width: 100%; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-botao { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ro-botao--principal { background: var(--ro-acento-cheio); }
+  .ro-botao--quieto, .ro-botao--link, .ro-botao--invertido { background: transparent; }
+}
+@media (prefers-contrast: more) { .ro-botao:not(.ro-botao--quieto, .ro-botao--link) { border-color: var(--ro-borda-forte); } }
+@media (prefers-reduced-motion: reduce) { .ro-botao { transition: none; } }
 
-/* Cabeçalho de tela: rótulo pequeno, título grande e o cursor ▌ (uma vez por tela), com ações opcionais à direita.
+/* Cabeçalho de tela: linha pequena acima (eyebrow), título grande com uma palavra, ações opcionais à direita.
    <header class="ro-cabecalho">
      <div class="ro-cabecalho__texto">
-       <p class="ro-rotulo">dom, 22 nov</p>
-       <h1 class="ro-cabecalho__titulo">Hoje<span class="ro-cabecalho__cursor" aria-hidden="true">▌</span></h1>
+       <p class="ro-rotulo">Domingo, 20 de dezembro</p>
+       <h1 class="ro-cabecalho__titulo">Hoje</h1>
      </div>
      <div class="ro-cabecalho__acoes"><a class="ro-botao ro-botao--icone" …/></div>
    </header>
-   Variação --barra: barra de topo compacta (voltar + título), fica fixa ao rolar:
-   <header class="ro-cabecalho ro-cabecalho--barra"><button class="ro-botao ro-botao--quieto ro-botao--icone">←</button><strong class="ro-cabecalho__titulo">Perfil</strong></header> */
+   Variação --barra: barra de topo em vidro (voltar + título), fica fixa ao rolar:
+   <header class="ro-cabecalho ro-cabecalho--barra"><button class="ro-botao ro-botao--quieto ro-botao--icone">←</button><strong class="ro-cabecalho__titulo">Perfil</strong></header>
+   O cursor ▌ (.ro-cabecalho__cursor) era da identidade anterior: desde o 1.0 fica escondido; pode tirar da marcação. */
 .ro-cabecalho {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--ro-espaco-3);
 }
-.ro-cabecalho__texto { min-width: 0; }
+.ro-cabecalho__texto { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ro-cabecalho__titulo {
-  margin: var(--ro-espaco-1) 0 0;
-  font: 800 var(--ro-tam-titulo)/1 var(--ro-fonte-titulo);
-  letter-spacing: -2px;
+  margin: 0;
+  font: 700 var(--ro-tam-titulo)/41px var(--ro-fonte);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-.ro-cabecalho__cursor { color: var(--ro-acento); animation: ro-piscar 1.1s steps(1) infinite; }
+.ro-cabecalho__cursor { display: none; }
 .ro-cabecalho__acoes { flex: none; display: flex; gap: var(--ro-espaco-2); }
-@keyframes ro-piscar { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ro-cabecalho__cursor { animation: none; } }
 
 .ro-cabecalho--barra {
   position: sticky;
   top: 0;
   z-index: 6;
   box-sizing: border-box;
-  height: 48px;
+  min-height: 52px;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) var(--ro-espaco-2) 4px;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--ro-espaco-2);
-  padding: 0 var(--ro-espaco-3);
-  background: var(--ro-fundo);
-  border-bottom: 1px solid var(--ro-borda);
+  gap: var(--ro-espaco-1);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  border-bottom: 0.5px solid var(--ro-borda);
 }
 .ro-cabecalho--barra .ro-cabecalho__titulo {
   min-width: 0;
   margin: 0;
-  font: 700 var(--ro-tam-corpo)/1.2 var(--ro-fonte-titulo);
+  font: 600 var(--ro-tam-corpo)/22px var(--ro-fonte);
   letter-spacing: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ro-cabecalho--barra .ro-cabecalho__acoes { margin-left: auto; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-cabecalho--barra { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 
 /* Caixa: marca uma escolha dentro de um formulário (não vale na hora; para isso, use o interruptor).
    Checkbox: várias respostas possíveis. Radio: uma só dentre várias.
-   <label class="ro-opcao"><input class="ro-caixa" type="checkbox"> pedir foto como evidência</label>
-   <label class="ro-opcao"><input class="ro-caixa" type="radio" name="tema" value="claro"> claro</label>
-   A .ro-opcao é a linha de 44 px: o toque vale para ela toda. */
+   <label class="ro-opcao"><input class="ro-caixa" type="checkbox"> Pedir foto como evidência</label>
+   <label class="ro-opcao"><input class="ro-caixa" type="radio" name="tema" value="claro"> Claro</label>
+   A .ro-opcao é a linha de 44 px: o toque vale para ela toda. Para concluir tarefa, use .ro-check (redondo). */
 .ro-opcao {
   display: flex;
   align-items: center;
   gap: var(--ro-espaco-3);
   min-height: var(--ro-alvo);
   color: var(--ro-texto);
-  font: 400 var(--ro-tam-corpo)/1.4 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   cursor: pointer;
 }
 .ro-caixa {
@@ -474,7 +661,7 @@
   width: 24px;
   height: 24px;
   margin: 0;
-  border: 2px solid var(--ro-apoio);
+  border: 2px solid var(--ro-anel);
   border-radius: 7px;
   background: transparent;
   cursor: pointer;
@@ -482,7 +669,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ro-caixa[type='radio'] { border-radius: 50%; }
-.ro-caixa:checked { background: var(--ro-acento); border-color: var(--ro-acento); }
+.ro-caixa:checked { background: var(--ro-acento-cheio); border-color: var(--ro-acento-cheio); }
 .ro-caixa[type='checkbox']:checked::after {
   content: '';
   position: absolute;
@@ -490,7 +677,7 @@
   top: 2px;
   width: 6px;
   height: 11px;
-  border: solid var(--ro-sobre-acento);
+  border: solid var(--ro-sobre-acento-cheio);
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
@@ -499,29 +686,28 @@
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: var(--ro-sobre-acento);
+  background: var(--ro-sobre-acento-cheio);
 }
-.ro-caixa:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-caixa:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-caixa:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ro-caixa { transition: none; } }
 
 /* Campos de formulário.
    <label class="ro-campo">
-     <span class="ro-campo__rotulo">título</span>
+     <span class="ro-campo__rotulo">Título</span>
      <input class="ro-entrada" type="text" />        (também textarea e select)
-     <span class="ro-campo__ajuda">como aparece na lista</span>
+     <span class="ro-campo__ajuda">Como aparece na lista</span>
    </label>
    Erro: aria-invalid="true" na entrada e <span class="ro-campo__erro" role="alert">…</span>.
    Rótulo sempre visível (nada de placeholder no lugar dele). 16 px no mínimo na entrada: abaixo disso o iOS dá zoom ao focar. */
 .ro-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ro-campo__rotulo {
-  font: 400 12px/1.2 var(--ro-fonte-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0 4px;
+  font: 600 var(--ro-tam-rotulo)/18px var(--ro-fonte);
   color: var(--ro-apoio);
 }
-.ro-campo__ajuda { font: 400 13px/1.35 var(--ro-fonte-titulo); color: var(--ro-apoio); }
-.ro-campo__erro { font: 400 13px/1.35 var(--ro-fonte-titulo); color: var(--ro-perigo); }
+.ro-campo__ajuda { padding: 0 4px; font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-campo__erro { padding: 0 4px; font: 500 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-perigo); }
 .ro-entrada {
   width: 100%;
   min-height: var(--ro-alvo);
@@ -530,38 +716,84 @@
   border-radius: var(--ro-raio-campo);
   background: var(--ro-superficie);
   color: var(--ro-texto);
-  font: 400 16px/1.4 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   box-sizing: border-box;
 }
 textarea.ro-entrada { min-height: 96px; resize: vertical; }
-.ro-entrada::placeholder { color: var(--ro-apoio); }
-.ro-entrada:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
+.ro-entrada::placeholder { color: var(--ro-texto-feito); }
+.ro-entrada:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
 .ro-entrada[aria-invalid='true'] { border-color: var(--ro-perigo); }
 .ro-entrada:disabled { opacity: 0.55; }
+@media (prefers-contrast: more) { .ro-entrada { border-color: var(--ro-borda-forte); } }
 
-/* Cartão: bloco com borda e raio para agrupar conteúdo.
+/* Cartão: superfície de vidro para agrupar conteúdo. Texto nunca fica direto sobre as manchas do fundo: vai num cartão.
    <section class="ro-cartao">…</section>
    <a class="ro-cartao ro-cartao--clicavel" href="…">…</a>       inteiro clicável (a ou button)
-   <div class="ro-cartao ro-cartao--preenchido">…</div>          fundo de superfície, para destacar do fundo
-   Sem sombra. Dentro dele, o espaço entre filhos é por conta de quem usa (gap). */
+   <div class="ro-cartao ro-cartao--preenchido">…</div>          vidro mais opaco, para o que flutua ou precisa destacar
+   Dentro dele, o espaço entre filhos é por conta de quem usa (gap). Uma lista dentro do cartão: .ro-cartao.ro-cartao--lista. */
 .ro-cartao {
   box-sizing: border-box;
-  padding: var(--ro-espaco-4) 18px;
-  border: 1px solid var(--ro-borda);
+  padding: var(--ro-espaco-4);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-card);
-  background: transparent;
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  box-shadow: var(--ro-sombra-vidro);
   color: var(--ro-texto);
   text-decoration: none;
 }
-.ro-cartao--preenchido { background: var(--ro-superficie); }
+.ro-cartao--preenchido { background: var(--ro-vidro-forte); }
+.ro-cartao--lista { padding: 0 0 0 var(--ro-espaco-4); }
+.ro-cartao--lista .ro-linha { padding-right: var(--ro-espaco-4); }
 .ro-cartao--clicavel { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ro-cartao--clicavel:active { background: var(--ro-superficie-2); }
-.ro-cartao--clicavel:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-cartao--clicavel:active { background: var(--ro-vidro-forte); }
+.ro-cartao--clicavel:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-cartao, .ro-cartao--preenchido { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .ro-cartao { border-color: var(--ro-borda-forte); } }
+
+/* Check: o círculo de concluir uma tarefa. Alvo de 44 px com o círculo de 24 dentro.
+   <button class="ro-check" aria-pressed="false" aria-label="Concluir Treino na academia"><svg …/></button>
+   Feito: aria-pressed="true" (ou aria-checked="true" com role="checkbox"); o círculo enche de acento
+   e o ícone de dentro (icone('check', 14)) aparece. Vazio, o ícone fica escondido. */
+.ro-check {
+  flex: none;
+  width: var(--ro-alvo);
+  height: var(--ro-alvo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ro-sobre-acento-cheio);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-check::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--ro-anel);
+  border-radius: 50%;
+  transition: background var(--ro-rapido) var(--ro-easing), border-color var(--ro-rapido);
+}
+.ro-check { position: relative; }
+.ro-check > *, .ro-check svg { position: relative; visibility: hidden; }
+.ro-check[aria-pressed='true']::before, .ro-check[aria-checked='true']::before { border: 0; background: var(--ro-acento-cheio); }
+.ro-check[aria-pressed="true"] > *, .ro-check[aria-checked="true"] > *, .ro-check[aria-pressed="true"] svg, .ro-check[aria-checked="true"] svg { visibility: visible; }
+.ro-check:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: -4px; border-radius: 50%; }
+.ro-check:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .ro-check::before { transition: none; } }
 
 /* Chip de filtro: escolhe um recorte dentro de uma lista (não navega entre telas: isso é .ro-abas).
-   <button class="ro-chip" aria-pressed="true">lendo</button>
+   <button class="ro-chip" aria-pressed="true">Lendo</button>
    Vários ficam num <div class="ro-chips"> que quebra linha. O estado ligado vem de aria-pressed="true".
-   Escolha de formulário (radio ou checkbox): <label class="ro-chip"><input type="radio" name="freq" value="diaria">todo dia</label>;
+   Escolha de formulário (radio ou checkbox): <label class="ro-chip"><input type="radio" name="freq" value="diaria">Todo dia</label>;
    o input fica escondido e o chip liga com :checked. */
 .ro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ro-chip {
@@ -570,32 +802,39 @@ textarea.ro-entrada { min-height: 96px; resize: vertical; }
   gap: 6px;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--ro-borda);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-pilula);
-  background: transparent;
-  color: var(--ro-texto-forte-apoio);
-  font: 400 13px/1 var(--ro-fonte-mono);
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  color: var(--ro-texto);
+  font: 500 14px/1 var(--ro-fonte);
   white-space: nowrap;
   cursor: pointer;
   transition: background var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
 }
-.ro-chip[aria-pressed='true'] { background: var(--ro-texto); border-color: var(--ro-texto); color: var(--ro-fundo); font-weight: 700; }
-.ro-chip:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
-.ro-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.ro-chip[aria-pressed='true'], .ro-chip:has(> input:checked) {
+  border-color: transparent;
+  background: var(--ro-acento-suave);
+  color: var(--ro-acento);
+  font-weight: 600;
+}
+.ro-chip:focus-visible, .ro-chip:has(> input:focus-visible) { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+.ro-chip:disabled, .ro-chip:has(> input:disabled) { opacity: 0.45; cursor: not-allowed; }
 
 /* variante em <label> com radio/checkbox escondido */
 label.ro-chip { position: relative; }
 .ro-chip > input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-.ro-chip:has(> input:checked) { background: var(--ro-texto); border-color: var(--ro-texto); color: var(--ro-fundo); font-weight: 700; }
-.ro-chip:has(> input:focus-visible) { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
-.ro-chip:has(> input:disabled) { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-transparency: reduce) { .ro-chip { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .ro-chip { border-color: var(--ro-borda-forte); } }
+@media (prefers-reduced-motion: reduce) { .ro-chip { transition: none; } }
 
 /* Estados de uma lista ou tela: vazio, erro e carregando.
-   Vazio:   <div class="ro-estado"><p class="ro-estado__titulo">nenhuma nota ainda</p><p>capture com – no início da linha.</p></div>
-   Erro:    <div class="ro-estado ro-estado--erro" role="alert"> … <button>tentar de novo</button></div>
-   Carregando: <div class="ro-carregando" aria-busy="true" aria-label="carregando"><i></i><i></i><i></i></div>
-   Regras: diga o que aconteceu e o que fazer a seguir; no erro, sempre ofereça "tentar de novo". */
+   Vazio:   <div class="ro-estado"><p class="ro-estado__titulo">Nenhuma nota ainda</p><p>Capture com – no início da linha.</p></div>
+   Erro:    <div class="ro-estado ro-estado--erro" role="alert"> … <button>Tentar de novo</button></div>
+   Carregando: <div class="ro-carregando" aria-busy="true" aria-label="Carregando"><i></i><i></i><i></i></div>
+   Regras: diga o que aconteceu e o que fazer a seguir; no erro, sempre ofereça "Tentar de novo". */
 .ro-estado {
   display: flex;
   flex-direction: column;
@@ -604,10 +843,10 @@ label.ro-chip { position: relative; }
   padding: 32px 16px;
   text-align: center;
   color: var(--ro-apoio);
-  font: 400 15px/1.45 var(--ro-fonte-titulo);
+  font: 400 15px/20px var(--ro-fonte);
 }
 .ro-estado > * { margin: 0; max-width: 32ch; }
-.ro-estado__titulo { color: var(--ro-texto); font-weight: 700; font-size: 17px; }
+.ro-estado__titulo { color: var(--ro-texto); font-weight: 600; font-size: var(--ro-tam-corpo); line-height: 22px; }
 .ro-estado .ro-icone { color: var(--ro-apoio); margin-bottom: 4px; }
 .ro-estado button, .ro-estado a { margin-top: 8px; }
 .ro-estado--erro .ro-estado__titulo, .ro-estado--erro .ro-icone { color: var(--ro-perigo); }
@@ -618,7 +857,7 @@ label.ro-chip { position: relative; }
   display: block;
   height: 16px;
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-superficie-2);
+  background: var(--ro-preenchimento);
   animation: ro-pulsa 1.2s ease-in-out infinite;
 }
 .ro-carregando > i:nth-child(2) { width: 80%; animation-delay: 0.15s; }
@@ -627,29 +866,29 @@ label.ro-chip { position: relative; }
 @media (prefers-reduced-motion: reduce) { .ro-carregando > i { animation: none; } }
 
 /* Fab: a ação principal da tela, redonda e flutuante (escrever, capturar, criar).
-   <button class="ro-fab" aria-label="escrever"><svg …/></button>
+   <button class="ro-fab" aria-label="Escrever"><svg …/></button>
    Fica acima da barra de navegação (usa --ro-barra-altura). Um por tela. */
 .ro-fab {
   position: fixed;
   right: var(--ro-espaco-4);
-  bottom: calc(var(--ro-barra-altura, 64px) + env(safe-area-inset-bottom) + var(--ro-espaco-4));
+  bottom: calc(var(--ro-barra-altura, 74px) + env(safe-area-inset-bottom) + var(--ro-espaco-3));
   z-index: 9;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 62px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--ro-acento-borda);
   border-radius: 50%;
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--ro-noite) 45%, transparent);
+  background: var(--ro-acento-cheio);
+  color: var(--ro-sobre-acento-cheio);
+  box-shadow: var(--ro-sombra-acento);
   cursor: pointer;
   transition: transform var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
 }
 .ro-fab:active { transform: scale(0.94); }
-.ro-fab:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 3px; }
+.ro-fab:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 3px; }
 .ro-fab[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .ro-fab { transition: none; } }
 
@@ -657,10 +896,10 @@ label.ro-chip { position: relative; }
    Serve para falha de sincronização, formulário com erro, conexão perdida.
    <div class="ro-faixa ro-faixa--erro" role="alert">
      <svg class="ro-icone">…</svg>                       ícone opcional (icone('warn', 20))
-     <p class="ro-faixa__texto"><strong class="ro-faixa__titulo">não sincronizou</strong>sem conexão com o servidor.</p>
-     <button class="ro-botao ro-botao--quieto">tentar de novo</button>   ação opcional
+     <p class="ro-faixa__texto"><strong class="ro-faixa__titulo">Não sincronizou</strong>Sem conexão com o servidor.</p>
+     <button class="ro-botao ro-botao--quieto">Tentar de novo</button>   ação opcional
    </div>
-   Sem modificador, a faixa é informativa (role="status"). Erro usa role="alert".
+   Sem modificador, a faixa é informativa (role="status"). Erro usa role="alert"; --alerta para aviso de conteúdo.
    Regras: diga o que aconteceu e o que fazer a seguir; cor nunca é o único sinal (título e ícone também). */
 .ro-faixa {
   display: flex;
@@ -668,28 +907,30 @@ label.ro-chip { position: relative; }
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 12px 14px;
-  border: 1px solid var(--ro-borda);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-campo);
-  background: var(--ro-superficie-2);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
   color: var(--ro-texto);
-  font: 400 14px/1.4 var(--ro-fonte-titulo);
+  font: 400 15px/20px var(--ro-fonte);
 }
 .ro-faixa > .ro-icone { flex: none; color: var(--ro-apoio); }
 .ro-faixa__texto { flex: 1 1 16ch; min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.ro-faixa__titulo { display: block; font-weight: 700; }
-.ro-faixa > .ro-botao { flex: none; margin-left: auto; color: var(--ro-texto); font-weight: 700; }
-.ro-faixa--erro {
-  border-color: var(--ro-perigo);
-  background: color-mix(in srgb, var(--ro-perigo) 10%, var(--ro-superficie));
-}
+.ro-faixa__titulo { display: block; font-weight: 600; }
+.ro-faixa > .ro-botao { flex: none; margin-left: auto; color: var(--ro-texto); font-weight: 600; }
+.ro-faixa--erro { border-color: var(--ro-perigo); }
 .ro-faixa--erro > .ro-icone, .ro-faixa--erro .ro-faixa__titulo { color: var(--ro-perigo); }
+.ro-faixa--alerta { border-color: transparent; background: var(--ro-alerta-suave); color: var(--ro-alerta); }
+.ro-faixa--alerta > .ro-icone, .ro-faixa--alerta > .ro-botao { color: var(--ro-alerta); }
+@media (prefers-reduced-transparency: reduce) { .ro-faixa { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
-/* Folha: painel que sobe de baixo (celular) ou vira diálogo centrado (tela larga).
+/* Folha: painel de vidro que sobe de baixo (celular) ou vira diálogo centrado (tela larga).
    Dois usos: lista de ações (menu de um item) e conteúdo livre (formulário curto).
    Em JS: abrirFolha() de rochedo/folha.js. Em marcação própria:
    <dialog class="ro-folha" aria-labelledby="t"><div class="ro-folha__conteudo">
-     <div class="ro-folha__topo"><h2 id="t" class="ro-folha__titulo">título</h2><button class="ro-folha__fechar" aria-label="fechar">×</button></div>
-     <button class="ro-folha__item">ação</button> …
+     <div class="ro-folha__topo"><h2 id="t" class="ro-folha__titulo">Título</h2><button class="ro-folha__fechar" aria-label="Fechar">×</button></div>
+     <button class="ro-folha__item">Ação</button> …
    </div></dialog>
    Regras: ESC e toque no fundo fecham; ação destrutiva usa .ro-folha__item--perigo e vem por último; sempre há "Cancelar". */
 .ro-folha {
@@ -698,29 +939,40 @@ label.ro-chip { position: relative; }
   max-height: 85vh;
   margin: auto auto 0;
   padding: 0;
-  border: 1px solid var(--ro-borda);
+  border: 1px solid var(--ro-vidro-borda);
   border-bottom: 0;
-  border-radius: 24px 24px 0 0;
-  background: var(--ro-superficie);
+  border-radius: var(--ro-raio-painel) var(--ro-raio-painel) 0 0;
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
   color: var(--ro-texto);
+  font-family: var(--ro-fonte);
   overflow: auto;
   overscroll-behavior: contain;
 }
 .ro-folha[open] { animation: ro-folha-sobe var(--ro-medio) var(--ro-easing); }
-.ro-folha::backdrop { background: rgb(0 0 0 / 0.55); }
+.ro-folha::backdrop { background: rgb(0 0 0 / 0.3); }
 @keyframes ro-folha-sobe { from { transform: translateY(100%); } }
-.ro-folha__conteudo { display: flex; flex-direction: column; gap: 4px; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); }
-.ro-folha__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 4px 12px; }
+.ro-folha__conteudo { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.ro-folha__conteudo::before {
+  content: '';
+  align-self: center;
+  width: 36px;
+  height: 5px;
+  margin-bottom: 6px;
+  border-radius: var(--ro-raio-pilula);
+  background: var(--ro-preenchimento);
+}
+.ro-folha__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 4px 12px; }
 .ro-folha__titulo {
   margin: 0;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 400 12px/1.2 var(--ro-fonte-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ro-apoio);
+  font: 600 var(--ro-tam-corpo)/22px var(--ro-fonte);
+  color: var(--ro-texto);
 }
 .ro-folha__fechar {
   flex: none;
@@ -746,24 +998,82 @@ label.ro-chip { position: relative; }
   border-radius: var(--ro-raio-campo);
   background: none;
   color: var(--ro-texto);
-  font: 400 17px/1.2 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   text-align: left;
   text-decoration: none;
   box-sizing: border-box;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ro-folha__item:active { background: var(--ro-superficie-2); }
-.ro-folha__item:focus-visible, .ro-folha__fechar:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 0; }
+.ro-folha__item:active { background: var(--ro-preenchimento); }
+.ro-folha__item:focus-visible, .ro-folha__fechar:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; }
 .ro-folha__item--perigo { color: var(--ro-perigo); }
-.ro-folha__item--cancelar { justify-content: center; margin-top: 6px; background: var(--ro-superficie-2); font-weight: 700; }
+.ro-folha__item--cancelar { justify-content: center; margin-top: 6px; background: var(--ro-preenchimento-leve); font-weight: 600; }
 @media (min-width: 768px) {
-  .ro-folha { margin: auto; border-bottom: 1px solid var(--ro-borda); border-radius: 24px; }
+  .ro-folha { margin: auto; border-bottom: 1px solid var(--ro-vidro-borda); border-radius: var(--ro-raio-painel); }
+  .ro-folha__conteudo::before { display: none; }
 }
+@media (prefers-reduced-transparency: reduce) { .ro-folha { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { .ro-folha[open] { animation: none; } }
 
-/* Interruptor: liga/desliga algo que vale na hora (sem botão "salvar").
-   <button class="ro-interruptor" role="switch" aria-checked="false" aria-label="notificações"></button>
+/* Fundo: a cor suave com três manchas desfocadas onde o vidro pousa. Vai no <body> (ou no contêiner da tela).
+   <body class="ro-fundo ro-fundo--tarefas">
+   Cada área tem seu tom: --tarefas (violeta, céu, rosa), --feeds (pêssego, violeta, céu),
+   --social (céu, violeta, menta), --habitos (menta, pêssego, violeta). Sem modificador: o de tarefas.
+   As manchas são gradientes radiais (não um filter: blur), leves para rolar listas longas no iPhone.
+   Também define a fonte, a cor do texto e a suavização: o app não precisa repetir isso no body. */
+.ro-fundo {
+  --ro-mancha-a: var(--ro-mancha-violeta);
+  --ro-mancha-b: var(--ro-mancha-ceu);
+  --ro-mancha-c: var(--ro-mancha-rosa);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--ro-fundo);
+  background-image:
+    radial-gradient(60vmax 60vmax at -5% -10%, color-mix(in srgb, var(--ro-mancha-a) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+    radial-gradient(55vmax 55vmax at 110% 45%, color-mix(in srgb, var(--ro-mancha-b) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+    radial-gradient(55vmax 55vmax at 40% 115%, color-mix(in srgb, var(--ro-mancha-c) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ro-texto);
+  font-family: var(--ro-fonte);
+  font-size: var(--ro-tam-corpo);
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.ro-fundo--feeds { --ro-mancha-a: var(--ro-mancha-pessego); --ro-mancha-b: var(--ro-mancha-violeta); --ro-mancha-c: var(--ro-mancha-ceu); }
+.ro-fundo--social { --ro-mancha-a: var(--ro-mancha-ceu); --ro-mancha-b: var(--ro-mancha-violeta); --ro-mancha-c: var(--ro-mancha-menta); }
+.ro-fundo--habitos { --ro-mancha-a: var(--ro-mancha-menta); --ro-mancha-b: var(--ro-mancha-pessego); --ro-mancha-c: var(--ro-mancha-violeta); }
+/* O iOS ignora background-attachment: fixed e repinta o gradiente ao rolar; num pseudo-elemento fixo fica estável. */
+@supports (-webkit-touch-callout: none) {
+  .ro-fundo { background-image: none; }
+  .ro-fundo::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(60vmax 60vmax at -5% -10%, color-mix(in srgb, var(--ro-mancha-a) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+      radial-gradient(55vmax 55vmax at 110% 45%, color-mix(in srgb, var(--ro-mancha-b) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%),
+      radial-gradient(55vmax 55vmax at 40% 115%, color-mix(in srgb, var(--ro-mancha-c) calc(var(--ro-mancha-opacidade) * 100%), transparent), transparent 62%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ro-fundo { background-image: none; }
+  .ro-fundo::before { display: none; }
+}
+
+/* Ícone: os SVG de icone() (rochedo/icones.js) levam a classe .ro-icone.
+   Traço de 2 px com pontas e junções arredondadas, na cor do texto. Tamanhos: 20 em botões, 22 na barra, 18 ao lado de texto.
+   Ícone sozinho é decorativo: o rótulo vai no botão (aria-label). */
+.ro-icone { flex: none; }
+.ro-icone * { stroke-width: 2px; }
+
+/* Interruptor: liga/desliga algo que vale na hora (sem botão "salvar"). Verde quando ligado, como no iOS.
+   <button class="ro-interruptor" role="switch" aria-checked="false" aria-label="Notificações"></button>
    ou <input class="ro-interruptor" type="checkbox" role="switch" aria-label="…">.
    Coloque o rótulo ao lado, numa linha de 44 px de altura; o toque vale para a linha toda (use <label>). */
 .ro-interruptor {
@@ -771,13 +1081,13 @@ label.ro-chip { position: relative; }
   -webkit-appearance: none;
   position: relative;
   flex: none;
-  width: 52px;
-  height: 32px;
+  width: 51px;
+  height: 31px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ro-borda);
+  border: 0;
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-superficie-2);
+  background: var(--ro-interruptor-desligado);
   cursor: pointer;
   transition: background var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
@@ -785,31 +1095,35 @@ label.ro-chip { position: relative; }
 .ro-interruptor::after {
   content: '';
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
-  background: var(--ro-texto-forte-apoio);
-  transition: transform var(--ro-rapido) var(--ro-easing), background var(--ro-rapido);
+  background: #fff;
+  box-shadow: var(--ro-sombra-polegar);
+  transition: transform var(--ro-medio) var(--ro-easing);
 }
-.ro-interruptor[aria-checked='true'], .ro-interruptor:checked { background: var(--ro-acento); border-color: var(--ro-acento); }
-.ro-interruptor[aria-checked='true']::after, .ro-interruptor:checked::after { transform: translateX(20px); background: var(--ro-sobre-acento); }
-.ro-interruptor:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-interruptor[aria-checked='true'], .ro-interruptor:checked { background: var(--ro-sucesso-cheio); }
+.ro-interruptor[aria-checked='true']::after, .ro-interruptor:checked::after { transform: translateX(20px); }
+.ro-interruptor:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-interruptor:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-contrast: more) { .ro-interruptor { box-shadow: inset 0 0 0 1px var(--ro-borda-forte); } }
 @media (prefers-reduced-motion: reduce) { .ro-interruptor, .ro-interruptor::after { transition: none; } }
 
-/* Linha de lista: item de uma lista de itens (nota, livro, pessoa, ajuste).
+/* Linha de lista: item de uma lista agrupada (tarefa, nota, livro, pessoa, ajuste).
    <ul class="ro-lista">
      <li><a class="ro-linha" href="…">
-       <span class="ro-linha__inicio">(ícone, avatar ou capa)</span>
+       <span class="ro-linha__inicio">(ícone, avatar, capa ou .ro-check)</span>
        <span class="ro-linha__corpo"><span class="ro-linha__titulo">Torto Arado</span><span class="ro-linha__sub">Itamar Vieira Junior · 2019</span></span>
        <span class="ro-linha__fim">(selo, hora ou seta)</span>
      </a></li>
    </ul>
-   Serve em <a>, <button> ou <div>. Altura mínima de 56 px (cabe dois níveis de texto); separadas por filete, sem cartão. */
+   Serve em <a>, <button> ou <div>. Altura mínima de 56 px (cabe dois níveis de texto); separadas por filete fino.
+   A lista agrupada vai dentro de um cartão de vidro: <ul class="ro-lista ro-cartao ro-cartao--lista">.
+   Concluída: .ro-linha--feita risca o título em --ro-texto-feito. */
 .ro-lista { margin: 0; padding: 0; list-style: none; }
-.ro-lista > li + li { border-top: 1px solid var(--ro-borda); }
+.ro-lista > li + li { border-top: 0.5px solid var(--ro-borda); }
 .ro-linha {
   display: flex;
   align-items: center;
@@ -820,7 +1134,7 @@ label.ro-chip { position: relative; }
   border: 0;
   background: none;
   color: var(--ro-texto);
-  font: 400 16px/1.3 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   text-align: left;
   text-decoration: none;
   box-sizing: border-box;
@@ -828,14 +1142,28 @@ label.ro-chip { position: relative; }
 }
 a.ro-linha, button.ro-linha { cursor: pointer; }
 a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
-.ro-linha:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; border-radius: var(--ro-raio-campo); }
+.ro-linha:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; border-radius: var(--ro-raio-campo); }
 .ro-linha__inicio, .ro-linha__fim { flex: none; display: inline-flex; align-items: center; color: var(--ro-apoio); }
-.ro-linha__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ro-linha__titulo { font-weight: 700; overflow-wrap: anywhere; }
-.ro-linha__sub { font: 400 12px/1.3 var(--ro-fonte-mono); color: var(--ro-apoio); overflow-wrap: anywhere; }
+.ro-linha__fim { font-size: var(--ro-tam-rotulo); }
+.ro-linha__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ro-linha__titulo { font-weight: 400; overflow-wrap: anywhere; }
+.ro-linha__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); overflow-wrap: anywhere; }
+.ro-linha--feita .ro-linha__titulo { color: var(--ro-texto-feito); text-decoration: line-through; }
+
+/* Número: um dado em destaque num cartão (sequência, total da semana, livros lidos).
+   <div class="ro-numero ro-cartao">
+     <span class="ro-numero__rotulo">Sequência</span>
+     <span class="ro-numero__valor">12 dias</span>
+     <span class="ro-numero__nota">Recorde: 21</span>
+   </div>
+   Vários lado a lado: num grid de duas colunas no celular. */
+.ro-numero { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+.ro-numero__rotulo { display: flex; align-items: center; gap: 6px; font: 600 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-numero__valor { font: 700 24px/30px var(--ro-fonte); font-variant-numeric: tabular-nums; color: var(--ro-texto); }
+.ro-numero__nota { font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
 
 /* Ação destrutiva: botão em cor de perigo e o estado "confirmando" do confirmar() (rochedo/confirmar.js).
-   Regra: apagar algo que dá para desfazer → aviso com "desfazer" (aviso.js); o que não dá → dois toques. */
+   Regra: apagar algo que dá para desfazer → aviso com "Desfazer" (aviso.js); o que não dá → dois toques. */
 .ro-perigo {
   min-height: var(--ro-alvo);
   padding: 0 18px;
@@ -843,7 +1171,7 @@ a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
   border-radius: var(--ro-raio-pilula);
   background: transparent;
   color: var(--ro-perigo);
-  font: 700 13px var(--ro-fonte-mono);
+  font: 600 var(--ro-tam-pequeno) var(--ro-fonte);
   cursor: pointer;
 }
 .ro-perigo[data-confirmando] { background: var(--ro-perigo); color: var(--ro-fundo); animation: ro-sacode 200ms var(--ro-easing); }
@@ -851,45 +1179,54 @@ a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
 @media (prefers-reduced-motion: reduce) { .ro-perigo[data-confirmando] { animation: none; } }
 
 /* Progresso: quanto de algo já foi feito. Use <progress>, que já informa o valor a leitores de tela.
-   <progress class="ro-progresso" value="40" max="100" aria-label="livro lido"></progress>
-   ro-progresso--feito pinta de cor cheia (meta concluída). Sem value, fica indeterminado. */
+   <progress class="ro-progresso" value="40" max="100" aria-label="Livro lido"></progress>
+   ro-progresso--feito pinta de verde (meta concluída); ro-progresso--fino tem 5 px. Sem value, fica indeterminado. */
 .ro-progresso {
   appearance: none;
   -webkit-appearance: none;
   display: block;
   width: 100%;
-  height: 6px;
+  height: 8px;
   border: 0;
-  border-radius: 3px;
-  background: var(--ro-borda);
-  color: var(--ro-acento);
+  border-radius: var(--ro-raio-pilula);
+  background: var(--ro-trilho);
+  color: var(--ro-acento-cheio);
   overflow: hidden;
 }
-.ro-progresso::-webkit-progress-bar { background: var(--ro-borda); }
-.ro-progresso::-webkit-progress-value { background: var(--ro-acento); border-radius: 3px; transition: width var(--ro-medio) var(--ro-easing); }
-.ro-progresso::-moz-progress-bar { background: var(--ro-acento); border-radius: 3px; }
+.ro-progresso--fino { height: 5px; }
+.ro-progresso::-webkit-progress-bar { background: var(--ro-trilho); }
+.ro-progresso::-webkit-progress-value { background: var(--ro-acento-cheio); border-radius: var(--ro-raio-pilula); transition: width var(--ro-medio) var(--ro-easing); }
+.ro-progresso::-moz-progress-bar { background: var(--ro-acento-cheio); border-radius: var(--ro-raio-pilula); }
 .ro-progresso--feito::-webkit-progress-value { background: var(--ro-sucesso); }
 .ro-progresso--feito::-moz-progress-bar { background: var(--ro-sucesso); }
 @media (prefers-reduced-motion: reduce) { .ro-progresso::-webkit-progress-value { transition: none; } }
 
-/* Rótulo de seção: mono, caixa alta, 12 px, cor de apoio. "INBOX · 7 ITENS".
-   <p class="ro-rotulo">hábitos</p>   (ou <h2 class="ro-rotulo">). O rótulo de campo é outro: .ro-campo__rotulo. */
+/* Rótulo de seção (eyebrow): 13 px, semibold, caixa alta, cor de apoio. "INBOX · 7 ITENS".
+   <p class="ro-rotulo">Hábitos</p>   (ou <h2 class="ro-rotulo">). O rótulo de campo é outro: .ro-campo__rotulo.
+   Título de seção maior (Manhã, Novidades): .ro-secao. */
 .ro-rotulo {
   margin: 0;
-  font: 400 var(--ro-tam-rotulo)/1.2 var(--ro-fonte-mono);
+  font: 600 var(--ro-tam-rotulo)/18px var(--ro-fonte);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--ro-apoio);
+}
+.ro-secao {
+  margin: 0;
+  padding: 0 6px;
+  font: 700 var(--ro-tam-destaque)/25px var(--ro-fonte);
+  letter-spacing: -0.01em;
+  color: var(--ro-texto);
 }
 
 /* Seletor: o <select> nativo com a cara do Rochedo. Em celular o sistema abre a roleta própria,
    que é o melhor controle para escolher um valor entre muitos.
    <label class="ro-campo">
-     <span class="ro-campo__rotulo">objetivo</span>
-     <select class="ro-seletor"><option>nenhum</option>…</select>
+     <span class="ro-campo__rotulo">Objetivo</span>
+     <select class="ro-seletor"><option>Nenhum</option>…</select>
    </label>
    Variação --compacto: largura do conteúdo, para entrar numa frase ("[3] vezes por semana").
-   Poucas opções (até 4) e todas importantes: use chips (radio), que mostram tudo de uma vez. */
+   Poucas opções (até 4) e todas importantes: use chips (radio) ou .ro-abas, que mostram tudo de uma vez. */
 .ro-seletor {
   -webkit-appearance: none;
   appearance: none;
@@ -906,18 +1243,20 @@ a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
   color: var(--ro-texto);
-  font: 400 16px/1.4 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   text-overflow: ellipsis;
   box-sizing: border-box;
   cursor: pointer;
 }
-.ro-seletor:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
+.ro-seletor:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; border-color: transparent; }
 .ro-seletor[aria-invalid='true'] { border-color: var(--ro-perigo); }
 .ro-seletor:disabled { opacity: 0.55; cursor: default; }
 .ro-seletor--compacto { width: auto; min-width: 72px; }
+@media (prefers-contrast: more) { .ro-seletor { border-color: var(--ro-borda-forte); } }
 
 /* Selo: contador ou etiqueta curta ao lado de um título ou ícone.
-   <span class="ro-selo">3</span>   <span class="ro-selo ro-selo--acento">novo</span>   <span class="ro-selo ro-selo--perigo">atrasado</span>
+   <span class="ro-selo">3</span>   <span class="ro-selo ro-selo--acento">Novo</span>   <span class="ro-selo ro-selo--perigo">Atrasado</span>
+   ro-selo--notificacao: o vermelho cheio de contagem de notificações.
    Só informa; não é tocável. Se precisar de toque, use .ro-chip. */
 .ro-selo {
   display: inline-flex;
@@ -927,11 +1266,139 @@ a.ro-linha:active, button.ro-linha:active { opacity: 0.7; }
   height: 20px;
   padding: 0 7px;
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-superficie-2);
+  background: var(--ro-preenchimento);
   color: var(--ro-texto-forte-apoio);
-  font: 700 11px/1 var(--ro-fonte-mono);
-  letter-spacing: 0.02em;
+  font: 600 12px/1 var(--ro-fonte);
+  font-variant-numeric: tabular-nums;
   box-sizing: border-box;
+  white-space: nowrap;
 }
-.ro-selo--acento { background: var(--ro-acento); color: var(--ro-sobre-acento); }
+.ro-selo--acento { background: var(--ro-acento-suave); color: var(--ro-acento); }
 .ro-selo--perigo { background: transparent; border: 1px solid var(--ro-perigo); color: var(--ro-perigo); }
+.ro-selo--notificacao { background: var(--ro-perigo-cheio); color: #fff; font-weight: 700; }
+
+/* Semana: faixa de sete dias para escolher um dia, com o anel de quanto foi feito em cada um.
+   <div class="ro-semana ro-cartao" role="group" aria-label="Semana">
+     <button class="ro-semana__dia" aria-pressed="true" aria-label="Segunda, 14, 3 de 4 feitos">
+       <span class="ro-semana__nome">S</span><span class="ro-semana__anel ro-semana__anel--parcial">14</span>
+     </button> …
+   </div>
+   Anel: sem modificador = nada feito; --parcial = parte; --completo = tudo (verde). O dia escolhido leva aria-pressed="true". */
+.ro-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px 6px; }
+.ro-semana__dia {
+  min-height: 64px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ro-raio-campo);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ro-texto);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-semana__dia[aria-pressed='true'], .ro-semana__dia[aria-current='date'] { background: var(--ro-polegar); box-shadow: var(--ro-sombra-polegar); }
+.ro-semana__dia:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; }
+.ro-semana__nome { font: 600 var(--ro-tam-micro)/13px var(--ro-fonte); color: var(--ro-apoio); text-transform: uppercase; }
+.ro-semana__anel {
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ro-acento-suave-forte);
+  border-radius: 50%;
+  font: 700 var(--ro-tam-rotulo)/1 var(--ro-fonte);
+  font-variant-numeric: tabular-nums;
+}
+.ro-semana__anel--parcial { border-color: var(--ro-acento-cheio); }
+.ro-semana__anel--completo { border-color: var(--ro-sucesso); }
+
+/* Tocador: o mini player de áudio (podcast, leitura em voz), em vidro, 12 px acima da barra de navegação.
+   <div class="ro-tocador" role="region" aria-label="Tocando agora">
+     <img class="ro-tocador__capa" src="…" alt="">
+     <div class="ro-tocador__corpo"><span class="ro-tocador__titulo">Episódio 42</span><span class="ro-tocador__fonte">Podcast X</span></div>
+     <button class="ro-botao ro-botao--icone ro-botao--quieto" aria-label="Pausar">…</button>
+     <progress class="ro-tocador__progresso" value="30" max="100" aria-label="Posição"></progress>
+   </div>
+   Fixo por padrão; ro-tocador--solto deixa no fluxo da página. */
+.ro-tocador {
+  position: fixed;
+  left: var(--ro-espaco-3);
+  right: var(--ro-espaco-3);
+  bottom: calc(var(--ro-barra-altura, 74px) + env(safe-area-inset-bottom) + var(--ro-espaco-1));
+  z-index: 9;
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px 8px 8px;
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-card);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
+  overflow: hidden;
+}
+.ro-tocador--solto { position: relative; left: auto; right: auto; bottom: auto; }
+.ro-tocador__capa { flex: none; width: 44px; height: 44px; border-radius: var(--ro-raio-pequeno); object-fit: cover; background: var(--ro-preenchimento); }
+.ro-tocador__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ro-tocador__titulo { font: 600 15px/20px var(--ro-fonte); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-tocador__fonte { font: 400 12px/16px var(--ro-fonte); color: var(--ro-apoio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-tocador__progresso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+}
+.ro-tocador__progresso::-webkit-progress-bar { background: transparent; }
+.ro-tocador__progresso::-webkit-progress-value { background: var(--ro-acento-cheio); }
+.ro-tocador__progresso::-moz-progress-bar { background: var(--ro-acento-cheio); }
+@media (min-width: 768px) {
+  .ro-tocador:not(.ro-tocador--solto) { left: calc(var(--ro-barra-largura, 236px) + var(--ro-espaco-4)); bottom: var(--ro-espaco-4); }
+}
+@media (prefers-reduced-transparency: reduce) { .ro-tocador { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Vidro: a superfície translúcida, para quando nenhum componente pronto serve (painel, coluna lateral, leitor).
+   <section class="ro-vidro">…</section>            cartões e listas (desfoque 24, sombra leve)
+   <div class="ro-vidro ro-vidro--forte">…</div>    o que flutua: menus, painéis sobre conteúdo
+   <div class="ro-vidro ro-vidro--barra">…</div>    barras em pílula (desfoque 30)
+   Raio: --ro-raio-card por padrão; ro-vidro--painel usa --ro-raio-painel. Sem padding: quem usa decide.
+   Com "reduzir transparência" vira a superfície sólida; com "aumentar contraste" ganha borda forte. */
+.ro-vidro {
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-card);
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  box-shadow: var(--ro-sombra-vidro);
+  color: var(--ro-texto);
+}
+.ro-vidro--forte { background: var(--ro-vidro-forte); box-shadow: var(--ro-sombra-flutua); }
+.ro-vidro--barra {
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
+  border-radius: var(--ro-raio-pilula);
+}
+.ro-vidro--painel { border-radius: var(--ro-raio-painel); }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-vidro { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .ro-vidro { border-color: var(--ro-borda-forte); } }

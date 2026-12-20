@@ -1,7 +1,7 @@
 {
   "name": "rochedo",
-  "version": "0.14.0",
-  "description": "Rochedo: design system de Filipe Costa (variáveis, fontes, ícones e componentes em CSS puro).",
+  "version": "1.0.0",
+  "description": "Rochedo: design system de Filipe Costa no visual Vidro (variáveis, ícones e componentes em CSS puro).",
   "type": "module",
   "files": [
     "dist",
@@ -17,7 +17,6 @@
     "./aviso.js": "./dist/aviso.js",
     "./confirmar.js": "./dist/confirmar.js",
     "./folha.js": "./dist/folha.js",
-    "./fontes/*": "./dist/fontes/*",
     "./svelte": {
       "svelte": "./svelte/index.js",
       "default": "./svelte/index.js"
