@@ -1,0 +1,81 @@
+/* Publicação: um post do fediverso num cartão de vidro (--ro-raio-painel).
+   <article class="ro-publicacao">
+     <p class="ro-publicacao__impulso"><svg …/> Ana Lima impulsionou</p>
+     <header class="ro-publicacao__cabeca">
+       <img class="ro-avatar" src="…" alt="">
+       <span class="ro-publicacao__quem"><span class="ro-publicacao__nome">Rafa Torres</span><span class="ro-publicacao__conta">@rafa@devs.social</span></span>
+       <time class="ro-publicacao__tempo">12 min</time>
+     </header>
+     <div class="ro-publicacao__texto"><p>…</p></div>
+     <nav class="ro-publicacao__acoes" aria-label="Ações">
+       <button class="ro-publicacao__acao" aria-label="Responder, 4 respostas"><svg …/>4</button>
+       <button class="ro-publicacao__acao ro-publicacao__acao--impulso" aria-pressed="true" …>
+       <button class="ro-publicacao__acao ro-publicacao__acao--favorito" aria-pressed="true" …>
+     </nav>
+   </article>
+   Aviso de conteúdo: <div class="ro-aviso-conteudo"><span class="ro-aviso-conteudo__texto">Spoiler</span><button class="ro-aviso-conteudo__botao" aria-expanded="false">Mostrar</button></div>
+   Enquete: <div class="ro-enquete"><div class="ro-enquete__opcao ro-enquete__opcao--lider" style="--ro-enquete-pct: 58%">
+     <span class="ro-enquete__nome">Lua</span><span class="ro-enquete__pct">58%</span></div>… <p class="ro-enquete__info">214 votos · termina em 6 h</p></div>
+   Cada ação tem 44 px e rótulo com a contagem. */
+.ro-publicacao {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 6px;
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-painel);
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  box-shadow: var(--ro-sombra-vidro);
+}
+.ro-publicacao__impulso { margin: 0; padding-left: 4px; display: flex; align-items: center; gap: 6px; font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-publicacao__cabeca { display: flex; align-items: center; gap: 10px; }
+.ro-publicacao__quem { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ro-publicacao__nome { font: 600 16px/21px var(--ro-fonte); color: var(--ro-texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-publicacao__conta, .ro-publicacao__tempo { font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-publicacao__tempo { flex: none; }
+.ro-publicacao__texto { font: 400 16px/22px var(--ro-fonte); color: var(--ro-texto); overflow-wrap: anywhere; }
+.ro-publicacao__texto > :first-child { margin-top: 0; }
+.ro-publicacao__texto > :last-child { margin-bottom: 0; }
+.ro-publicacao__texto a { color: var(--ro-acento); }
+.ro-publicacao__acoes { display: flex; justify-content: space-between; margin: 0 -6px; }
+.ro-publicacao__acao {
+  min-width: var(--ro-alvo);
+  height: var(--ro-alvo);
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: var(--ro-raio-pilula);
+  background: transparent;
+  color: var(--ro-apoio);
+  font: 400 14px/1 var(--ro-fonte);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-publicacao__acao--impulso[aria-pressed='true'] { color: var(--ro-sucesso); }
+.ro-publicacao__acao--favorito[aria-pressed='true'] { color: var(--ro-favorito-texto); }
+.ro-publicacao__acao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+
+.ro-aviso-conteudo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--ro-raio-campo); background: var(--ro-alerta-suave); color: var(--ro-alerta); }
+.ro-aviso-conteudo__texto { flex: 1; min-width: 0; font: 600 15px/20px var(--ro-fonte); }
+.ro-aviso-conteudo__botao { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--ro-raio-pilula); background: var(--ro-polegar); color: var(--ro-texto); font: 600 14px/1 var(--ro-fonte); cursor: pointer; }
+.ro-aviso-conteudo__botao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+
+.ro-enquete { display: flex; flex-direction: column; gap: 6px; }
+.ro-enquete__opcao { --ro-enquete-pct: 0%; position: relative; min-height: 40px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: var(--ro-raio-campo); background: var(--ro-preenchimento-leve); overflow: hidden; }
+.ro-enquete__opcao::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--ro-enquete-pct); background: var(--ro-preenchimento); }
+.ro-enquete__opcao--lider::before { background: var(--ro-acento-suave-forte); }
+.ro-enquete__nome { position: relative; flex: 1; min-width: 0; font: 400 15px/20px var(--ro-fonte); }
+.ro-enquete__opcao--lider .ro-enquete__nome { font-weight: 600; }
+.ro-enquete__pct { position: relative; font: 600 14px/1 var(--ro-fonte); font-variant-numeric: tabular-nums; }
+.ro-enquete__info { margin: 0; padding-left: 2px; font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-publicacao { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .ro-publicacao { border-color: var(--ro-borda-forte); } }

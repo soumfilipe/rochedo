@@ -1,0 +1,53 @@
+/* Hábito: uma linha com marca, nome, meta, os últimos dias em traços e o botão do dia. A cor do hábito
+   (--ro-habito-cor) pinta a marca, os traços e o botão; precisa de 3:1 com o branco.
+   <li class="ro-habito" style="--ro-habito-cor: #7452f5">
+     <span class="ro-marca" style="--ro-marca-cor: var(--ro-habito-cor)" aria-hidden="true"><svg …/></span>
+     <span class="ro-habito__corpo">
+       <span class="ro-habito__nome">Ler 20 páginas</span>
+       <span class="ro-habito__meta">Todos os dias · 12 dias seguidos</span>
+       <span class="ro-habito__semana" role="img" aria-label="Feito em 5 dos últimos 6 dias">
+         <span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco"></span>…
+       </span>
+     </span>
+     <button class="ro-habito__botao" aria-pressed="true" aria-label="Marcar Ler 20 páginas hoje"><svg …check/></button>
+   </li>
+   Contador (copos de água): troque o botão por
+     <span class="ro-habito__contagem"><span class="ro-habito__valor">5/8</span><button class="ro-habito__botao" aria-label="Mais um copo">+</button></span>
+   Vai numa lista agrupada (.ro-lista dentro de .ro-cartao--lista), como .ro-linha. */
+.ro-habito {
+  --ro-habito-cor: var(--ro-acento-cheio);
+  display: flex;
+  align-items: center;
+  gap: var(--ro-espaco-3);
+  min-height: 72px;
+  padding: 12px 12px 12px 14px;
+  box-sizing: border-box;
+}
+.ro-lista > li + li > .ro-habito, .ro-lista > .ro-habito + .ro-habito { border-top: 0.5px solid var(--ro-borda); }
+.ro-habito__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ro-habito__nome { font: 600 16px/21px var(--ro-fonte); color: var(--ro-texto); }
+.ro-habito__meta { font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-habito__semana { display: flex; gap: 4px; }
+.ro-habito__traco { width: 14px; height: 6px; border-radius: 3px; background: var(--ro-trilho); }
+.ro-habito__traco--feito { background: var(--ro-habito-cor); }
+.ro-habito__contagem { display: flex; align-items: center; gap: 4px; }
+.ro-habito__valor { min-width: 34px; text-align: right; font: 700 15px/1 var(--ro-fonte); font-variant-numeric: tabular-nums; }
+.ro-habito__botao {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ro-alvo);
+  height: var(--ro-alvo);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ro-habito-cor);
+  border-radius: var(--ro-raio-pilula);
+  background: var(--ro-polegar);
+  color: var(--ro-habito-cor);
+  font: 600 20px/1 var(--ro-fonte);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-habito__botao[aria-pressed='true'] { border-color: transparent; background: var(--ro-habito-cor); color: #fff; }
+.ro-habito__botao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
