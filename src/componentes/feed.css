@@ -1,0 +1,44 @@
+/* Item de feed: uma linha de notícia, newsletter ou episódio de podcast.
+   <li class="ro-feed">
+     <span class="ro-marca" style="--ro-marca-cor: #2563eb" aria-hidden="true">DD</span>
+     <a class="ro-feed__corpo" href="…">
+       <span class="ro-feed__fonte">Diário do Design · há 2 h <span class="ro-feed__nao-lido" role="img" aria-label="Não lido"></span></span>
+       <span class="ro-feed__titulo">Vidro, luz e hierarquia nas interfaces</span>
+       <span class="ro-feed__meta">Artigo · 6 min de leitura</span>
+     </a>
+     <button class="ro-feed__acao" aria-pressed="false" aria-label="Ler depois"><svg …marcador/></button>
+   </li>
+   Podcast: ro-feed__acao--tocar (botão tingido de tocar). Vai numa lista agrupada, como .ro-linha. */
+.ro-feed {
+  display: flex;
+  align-items: center;
+  gap: var(--ro-espaco-3);
+  padding: 14px 10px 14px 14px;
+  box-sizing: border-box;
+}
+.ro-lista > li + li > .ro-feed, .ro-lista > .ro-feed + .ro-feed { border-top: 0.5px solid var(--ro-borda); }
+.ro-feed__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; color: inherit; text-decoration: none; }
+.ro-feed__fonte { display: flex; align-items: center; gap: 6px; font: 600 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-feed__titulo { font: 600 16px/21px var(--ro-fonte); color: var(--ro-texto); }
+.ro-feed__meta { font: 400 14px/19px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-feed--lido .ro-feed__titulo { font-weight: 400; color: var(--ro-apoio); }
+.ro-feed__nao-lido { width: 8px; height: 8px; border-radius: 50%; background: var(--ro-acento); flex: none; }
+.ro-feed__acao {
+  flex: none;
+  width: var(--ro-alvo);
+  height: var(--ro-alvo);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ro-raio-pilula);
+  background: transparent;
+  color: var(--ro-apoio);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-feed__acao[aria-pressed='true'] { color: var(--ro-acento); }
+.ro-feed__acao[aria-pressed='true'] svg { fill: currentColor; }
+.ro-feed__acao--tocar { background: var(--ro-acento-suave); color: var(--ro-acento); }
+.ro-feed__acao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }

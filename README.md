@@ -66,6 +66,14 @@ import { icone } from 'rochedo/icones.js';     // ícones
 - **Barra:** flutua 12 px acima do pé; `--ro-barra-altura` passou para 74 px. Na lateral, use `--ro-barra-largura` (236 px) no padding do conteúdo, em vez de um número fixo.
 - **Obsoletos (saem no 2.0):** `--ro-noite`, `--ro-nevoa`, `--ro-roxo`, `--ro-profundo`, `--ro-erro`, `--ro-fonte-titulo`, `--ro-fonte-mono`, `.ro-avatar--redondo`, `.ro-cabecalho__cursor` (escondido).
 
+## Novo no 1.1
+
+- `ro-marca`: selo com iniciais ou ícone sobre a cor de uma fonte, autor ou hábito (`--ro-marca-cor`).
+- `ro-habito`: linha de hábito com traços dos últimos dias e botão do dia ou contador (`--ro-habito-cor`).
+- `ro-feed`: item de notícia, newsletter ou episódio, com ler depois ou tocar.
+- `ro-publicacao`: post do fediverso em vidro, com `ro-aviso-conteudo` e `ro-enquete`.
+- Ícones `play`, `book` e `droplet`.
+
 ## Versões
 
 Cada mudança sai com tag semântica (`v0.2.0`). Projetos fixam a versão e só atualizam quando quiserem.

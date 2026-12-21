@@ -1,6 +1,6 @@
 {
   "name": "rochedo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rochedo: design system de Filipe Costa no visual Vidro (variáveis, ícones e componentes em CSS puro).",
   "type": "module",
   "files": [

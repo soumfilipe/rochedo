@@ -1,0 +1,25 @@
+/* Marca: selo de 44 px com as iniciais (ou um ícone) de uma fonte, autor ou hábito, sobre a cor dela.
+   <span class="ro-marca" style="--ro-marca-cor: #2563eb" aria-hidden="true">DD</span>
+   <span class="ro-marca ro-marca--redonda" style="--ro-marca-cor: …" aria-hidden="true">RT</span>   pessoas (Social)
+   <span class="ro-marca" style="--ro-marca-cor: …" aria-hidden="true"><svg …/></span>                ícone
+   O texto é sempre branco: a cor precisa de 4,5:1 com o branco (as --ro-lista-* do tema claro servem).
+   Decorativa: o nome aparece em texto ao lado. ro-marca--grande: 64 px. */
+.ro-marca {
+  --ro-marca-cor: var(--ro-acento-cheio);
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ro-raio-campo);
+  background: var(--ro-marca-cor);
+  color: #fff;
+  font: 700 15px/1 var(--ro-fonte);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+.ro-marca--redonda { border-radius: var(--ro-raio-pilula); }
+.ro-marca--grande { width: 64px; height: 64px; font-size: 20px; border-radius: 16px; }
+.ro-marca img { width: 100%; height: 100%; object-fit: cover; }

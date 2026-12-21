@@ -380,6 +380,94 @@ abrirFolha({ titulo: 'Livro', itens: [
   </section>
 
   <section>
+    <h2>marca</h2>
+    <p>Selo de 44 px com as iniciais ou um ícone de uma fonte, autor ou hábito, sobre a cor dela (<code>--ro-marca-cor</code>). Texto sempre branco: a cor precisa de 4,5:1 com o branco. Decorativa: o nome aparece em texto ao lado. <code>--redonda</code> para pessoas; <code>--grande</code> para 64 px.</p>
+    <div style="display:flex;gap:12px;align-items:center" id="mc">
+      <span class="ro-marca" style="--ro-marca-cor: #2563eb" aria-hidden="true">DD</span>
+      <span class="ro-marca" style="--ro-marca-cor: #db2777" aria-hidden="true">RB</span>
+      <span class="ro-marca ro-marca--redonda" style="--ro-marca-cor: #2563eb" aria-hidden="true">RT</span>
+      <span class="ro-marca" style="--ro-marca-cor: #0284c7" aria-hidden="true"></span>
+      <span class="ro-marca ro-marca--grande" style="--ro-marca-cor: #7452f5" aria-hidden="true"></span>
+    </div>
+<pre>&lt;span class="ro-marca" style="--ro-marca-cor: #2563eb" aria-hidden="true"&gt;DD&lt;/span&gt;</pre>
+  </section>
+
+  <section>
+    <h2>hábito</h2>
+    <p>Marca, nome, meta e os últimos dias em traços; à direita, o botão do dia (<code>aria-pressed</code>) ou um contador. A cor do hábito (<code>--ro-habito-cor</code>) pinta marca, traços e botão e precisa de 3:1 com o branco. Os traços têm rótulo em texto. Vai numa lista agrupada.</p>
+    <ul class="ro-lista ro-cartao ro-cartao--lista" id="hb" style="padding:0">
+      <li class="ro-habito" style="--ro-habito-cor: #0284c7">
+        <span class="ro-marca" style="--ro-marca-cor: var(--ro-habito-cor)" aria-hidden="true" data-i="droplet"></span>
+        <span class="ro-habito__corpo"><span class="ro-habito__nome">Beber água</span><span class="ro-habito__meta">8 copos por dia</span>
+          <span class="ro-habito__semana" role="img" aria-label="Meta batida em 5 dos últimos 6 dias"><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span></span></span>
+        <span class="ro-habito__contagem"><span class="ro-habito__valor" id="hb-v">5/8</span><button class="ro-habito__botao" type="button" aria-label="Mais um copo" id="hb-mais">+</button></span>
+      </li>
+      <li class="ro-habito" style="--ro-habito-cor: #7452f5">
+        <span class="ro-marca" style="--ro-marca-cor: var(--ro-habito-cor)" aria-hidden="true" data-i="book"></span>
+        <span class="ro-habito__corpo"><span class="ro-habito__nome">Ler 20 páginas</span><span class="ro-habito__meta">Todos os dias · 12 dias seguidos</span>
+          <span class="ro-habito__semana" role="img" aria-label="Feito em 5 dos últimos 6 dias"><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco ro-habito__traco--feito"></span><span class="ro-habito__traco"></span></span></span>
+        <button class="ro-habito__botao" type="button" aria-pressed="true" aria-label="Ler 20 páginas hoje"></button>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>item de feed</h2>
+    <p>Notícia, newsletter ou episódio: marca da fonte, fonte e tempo, título e tipo. Artigo tem o botão de ler depois (<code>aria-pressed</code> preenche); podcast, o botão tingido de tocar (<code>--tocar</code>). Não lido: ponto de acento com rótulo. <code>ro-feed--lido</code> apaga o título.</p>
+    <ul class="ro-lista ro-cartao ro-cartao--lista" id="fd" style="padding:0">
+      <li class="ro-feed">
+        <span class="ro-marca" style="--ro-marca-cor: #db2777" aria-hidden="true">RB</span>
+        <a class="ro-feed__corpo" href="#fd"><span class="ro-feed__fonte">Ruído Branco · há 1 h <span class="ro-feed__nao-lido" role="img" aria-label="Não lido"></span></span><span class="ro-feed__titulo">Como nasce um hábito</span><span class="ro-feed__meta">Episódio · 48 min</span></a>
+        <button class="ro-feed__acao ro-feed__acao--tocar" type="button" aria-label="Tocar Como nasce um hábito" data-i="play"></button>
+      </li>
+      <li class="ro-feed">
+        <span class="ro-marca" style="--ro-marca-cor: #2563eb" aria-hidden="true">DD</span>
+        <a class="ro-feed__corpo" href="#fd"><span class="ro-feed__fonte">Diário do Design · há 2 h</span><span class="ro-feed__titulo">Vidro, luz e hierarquia nas interfaces</span><span class="ro-feed__meta">Artigo · 6 min de leitura</span></a>
+        <button class="ro-feed__acao" type="button" aria-pressed="true" aria-label="Ler depois" data-i="bookmark"></button>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>publicação</h2>
+    <p>Um post do fediverso em vidro (<code>--ro-raio-painel</code>): quem impulsionou, cabeçalho com avatar, nome, conta e tempo, o texto e as ações de 44 px com a contagem no rótulo. Impulsionado fica em <code>--ro-sucesso</code>, favorito em <code>--ro-favorito</code>. Aviso de conteúdo em <code>ro-aviso-conteudo</code>; enquete em <code>ro-enquete</code>, com a opção que lidera em acento.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:420px" id="pb">
+      <article class="ro-publicacao">
+        <p class="ro-publicacao__impulso" data-i="boost">Ana Lima impulsionou</p>
+        <header class="ro-publicacao__cabeca"><span class="ro-marca ro-marca--redonda" style="--ro-marca-cor:#2563eb" aria-hidden="true">RT</span><span class="ro-publicacao__quem"><span class="ro-publicacao__nome">Rafa Torres</span><span class="ro-publicacao__conta">@rafa@devs.social</span></span><time class="ro-publicacao__tempo">12 min</time></header>
+        <div class="ro-publicacao__texto"><p>Terminei de migrar fotos e agenda pro home server. <a href="#pb">#SoftwareLivre</a></p></div>
+        <nav class="ro-publicacao__acoes" aria-label="Ações">
+          <button class="ro-publicacao__acao" type="button" aria-label="Responder, 4 respostas" data-i="reply">4</button>
+          <button class="ro-publicacao__acao ro-publicacao__acao--impulso" type="button" aria-pressed="false" aria-label="Impulsionar, 18" data-i="boost">18</button>
+          <button class="ro-publicacao__acao ro-publicacao__acao--favorito" type="button" aria-pressed="true" aria-label="Favoritar, 42" data-i="fav">42</button>
+          <button class="ro-publicacao__acao" type="button" aria-label="Salvar" data-i="bookmark"></button>
+          <button class="ro-publicacao__acao" type="button" aria-label="Compartilhar" data-i="share"></button>
+        </nav>
+      </article>
+      <article class="ro-publicacao">
+        <header class="ro-publicacao__cabeca"><span class="ro-marca ro-marca--redonda" style="--ro-marca-cor:#15803d" aria-hidden="true">LM</span><span class="ro-publicacao__quem"><span class="ro-publicacao__nome">Léo Martins</span><span class="ro-publicacao__conta">@leo@lua.dev</span></span><time class="ro-publicacao__tempo">1 h</time></header>
+        <div class="ro-aviso-conteudo"><span class="ro-aviso-conteudo__texto">Enquete sobre linguagens</span><button class="ro-aviso-conteudo__botao" type="button" aria-expanded="true" id="cw-1">Ocultar</button></div>
+        <div id="cw-1-corpo" style="display:flex;flex-direction:column;gap:10px">
+          <div class="ro-publicacao__texto"><p>Qual linguagem você usa para scripts embarcados?</p></div>
+          <div class="ro-enquete">
+            <div class="ro-enquete__opcao ro-enquete__opcao--lider" style="--ro-enquete-pct: 58%"><span class="ro-enquete__nome">Lua</span><span class="ro-enquete__pct">58%</span></div>
+            <div class="ro-enquete__opcao" style="--ro-enquete-pct: 27%"><span class="ro-enquete__nome">Python</span><span class="ro-enquete__pct">27%</span></div>
+            <div class="ro-enquete__opcao" style="--ro-enquete-pct: 15%"><span class="ro-enquete__nome">JavaScript</span><span class="ro-enquete__pct">15%</span></div>
+            <p class="ro-enquete__info">214 votos · termina em 6 h</p>
+          </div>
+        </div>
+        <nav class="ro-publicacao__acoes" aria-label="Ações">
+          <button class="ro-publicacao__acao" type="button" aria-label="Responder, 12 respostas" data-i="reply">12</button>
+          <button class="ro-publicacao__acao ro-publicacao__acao--impulso" type="button" aria-pressed="true" aria-label="Impulsionar, 30" data-i="boost">30</button>
+          <button class="ro-publicacao__acao ro-publicacao__acao--favorito" type="button" aria-pressed="false" aria-label="Favoritar, 66" data-i="fav">66</button>
+          <button class="ro-publicacao__acao" type="button" aria-label="Salvar" data-i="bookmark"></button>
+          <button class="ro-publicacao__acao" type="button" aria-label="Compartilhar" data-i="share"></button>
+        </nav>
+      </article>
+    </div>
+  </section>
+
+  <section>
     <h2>svelte</h2>
     <p>Os componentes com comportamento também existem para Svelte 5, em <code>rochedo/svelte</code>. O resto é só CSS: use as classes <code>.ro-*</code> direto. O aviso rápido não tem componente, porque <code>aviso()</code> já funciona dentro do Svelte.</p>
 <pre>import { Abas, BotaoConfirmar, Check, Folha, Icone, Interruptor } from 'rochedo/svelte';
@@ -396,7 +484,7 @@ abrirFolha({ titulo: 'Livro', itens: [
     <h2>como usar</h2>
     <ul>
       <li>Sem build: copie <code>dist/</code> para o projeto e ligue <code>rochedo.css</code>.</li>
-      <li>Com build: <code>npm i github:soumfilipe/rochedo#v1.0.0</code> e <code>import 'rochedo'</code>.</li>
+      <li>Com build: <code>npm i github:soumfilipe/rochedo#v1.1.0</code> e <code>import 'rochedo'</code>.</li>
       <li>Fundo: <code>&lt;body class="ro-fundo ro-fundo--tarefas"&gt;</code> (ou <code>--feeds</code>, <code>--social</code>, <code>--habitos</code>).</li>
       <li>Ícones: <code>import { icone } from 'rochedo/icones.js'</code>.</li>
       <li>Tema: automático pela preferência do sistema, ou <code>&lt;html data-tema="claro|escuro"&gt;</code>.</li>
@@ -417,6 +505,13 @@ abrirFolha({ titulo: 'Livro', itens: [
   document.getElementById('fab-1').append(icone('edit', 24));
   document.querySelectorAll('#ck .ro-check').forEach((b) => { b.append(icone('check', 14)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
   document.getElementById('tc-1').append(icone('more', 22));
+  // marca, hábito, feed e publicação: ícones por data-i (prefixados ao texto) e o que é tocável
+  document.querySelectorAll('#mc .ro-marca:empty').forEach((m, i) => m.append(icone(i ? 'book' : 'droplet', i ? 30 : 22)));
+  document.querySelectorAll('[data-i]').forEach((el) => el.prepend(icone(el.dataset.i, el.classList.contains('ro-publicacao__impulso') ? 16 : 22)));
+  document.querySelectorAll('#hb button[aria-pressed]').forEach((b) => { b.append(icone('check', 22)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  let copos = 5; document.getElementById('hb-mais').onclick = () => { copos = copos >= 8 ? 0 : copos + 1; document.getElementById('hb-v').textContent = `${copos}/8`; };
+  document.querySelectorAll('#fd button[aria-pressed], #pb button[aria-pressed]').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
+  document.getElementById('cw-1').onclick = (e) => { const ab = e.currentTarget.getAttribute('aria-expanded') !== 'true'; e.currentTarget.setAttribute('aria-expanded', String(ab)); e.currentTarget.textContent = ab ? 'Ocultar' : 'Mostrar'; document.getElementById('cw-1-corpo').style.display = ab ? 'flex' : 'none'; };
   import { confirmar } from '../dist/confirmar.js';
   confirmar(document.getElementById('apagar'), () => aviso('Apagado (de mentira)'), { rotulo: 'toque de novo para apagar' });
   document.getElementById('av-1').onclick = () => aviso('Nota salva');
