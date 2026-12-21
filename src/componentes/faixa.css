@@ -2,10 +2,10 @@
    Serve para falha de sincronização, formulário com erro, conexão perdida.
    <div class="ro-faixa ro-faixa--erro" role="alert">
      <svg class="ro-icone">…</svg>                       ícone opcional (icone('warn', 20))
-     <p class="ro-faixa__texto"><strong class="ro-faixa__titulo">não sincronizou</strong>sem conexão com o servidor.</p>
-     <button class="ro-botao ro-botao--quieto">tentar de novo</button>   ação opcional
+     <p class="ro-faixa__texto"><strong class="ro-faixa__titulo">Não sincronizou</strong>Sem conexão com o servidor.</p>
+     <button class="ro-botao ro-botao--quieto">Tentar de novo</button>   ação opcional
    </div>
-   Sem modificador, a faixa é informativa (role="status"). Erro usa role="alert".
+   Sem modificador, a faixa é informativa (role="status"). Erro usa role="alert"; --alerta para aviso de conteúdo.
    Regras: diga o que aconteceu e o que fazer a seguir; cor nunca é o único sinal (título e ícone também). */
 .ro-faixa {
   display: flex;
@@ -13,18 +13,20 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 12px 14px;
-  border: 1px solid var(--ro-borda);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-campo);
-  background: var(--ro-superficie-2);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
   color: var(--ro-texto);
-  font: 400 14px/1.4 var(--ro-fonte-titulo);
+  font: 400 15px/20px var(--ro-fonte);
 }
 .ro-faixa > .ro-icone { flex: none; color: var(--ro-apoio); }
 .ro-faixa__texto { flex: 1 1 16ch; min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.ro-faixa__titulo { display: block; font-weight: 700; }
-.ro-faixa > .ro-botao { flex: none; margin-left: auto; color: var(--ro-texto); font-weight: 700; }
-.ro-faixa--erro {
-  border-color: var(--ro-perigo);
-  background: color-mix(in srgb, var(--ro-perigo) 10%, var(--ro-superficie));
-}
+.ro-faixa__titulo { display: block; font-weight: 600; }
+.ro-faixa > .ro-botao { flex: none; margin-left: auto; color: var(--ro-texto); font-weight: 600; }
+.ro-faixa--erro { border-color: var(--ro-perigo); }
 .ro-faixa--erro > .ro-icone, .ro-faixa--erro .ro-faixa__titulo { color: var(--ro-perigo); }
+.ro-faixa--alerta { border-color: transparent; background: var(--ro-alerta-suave); color: var(--ro-alerta); }
+.ro-faixa--alerta > .ro-icone, .ro-faixa--alerta > .ro-botao { color: var(--ro-alerta); }
+@media (prefers-reduced-transparency: reduce) { .ro-faixa { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }

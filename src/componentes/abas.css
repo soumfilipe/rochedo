@@ -1,17 +1,18 @@
-/* Abas — navegação entre vistas irmãs de uma mesma tela.
+/* Abas — navegação entre vistas irmãs de uma mesma tela, no formato de controle segmentado.
    Marcação: <nav class="ro-abas"> com <a>, <button> ou qualquer filho; a atual leva
    aria-current="page", aria-selected="true" ou a classe .ativa.
    Modificador .ro-abas--cheia: poucas abas dividem a largura toda.
-   Se os itens não couberem, só o trilho rola na horizontal; o JS do projeto traz a aba atual para a vista. */
+   Se os itens não couberem, só o trilho rola na horizontal; o JS do projeto traz a aba atual para a vista.
+   Trilho de 42 px com itens de 36 px: o toque vale para o trilho todo (regra dos 44 px com a borda). */
 .ro-abas {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   align-self: flex-start;
   min-width: 0;
   max-width: 100%;
-  padding: 4px;
-  border: 1px solid var(--ro-borda);
-  border-radius: var(--ro-raio-pilula);
+  padding: 3px;
+  border-radius: var(--ro-raio-campo);
+  background: var(--ro-preenchimento);
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -24,25 +25,27 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 16px;
+  padding: 0 14px;
   border: 0;
-  border-radius: var(--ro-raio-pilula);
+  border-radius: 9px;
   background: transparent;
-  color: var(--ro-texto-forte-apoio);
-  font-family: var(--ro-fonte-mono);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--ro-texto);
+  font: 500 14px/1 var(--ro-fonte);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background var(--ro-rapido) var(--ro-easing);
+  -webkit-tap-highlight-color: transparent;
 }
 .ro-abas > [aria-current='page'],
 .ro-abas > [aria-selected='true'],
 .ro-abas > .ativa {
-  background: var(--ro-acento);
-  color: var(--ro-sobre-acento);
+  background: var(--ro-polegar);
+  box-shadow: var(--ro-sombra-polegar);
+  font-weight: 600;
 }
-.ro-abas > * .ro-contagem { opacity: 0.75; font-weight: 400; }
+.ro-abas > :focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; }
+.ro-abas > * .ro-contagem { color: var(--ro-apoio); font-weight: 400; }
 .ro-abas--cheia { align-self: stretch; }
 .ro-abas--cheia > * { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .ro-abas > * { transition: none; } }

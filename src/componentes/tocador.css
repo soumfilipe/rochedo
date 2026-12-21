@@ -1,0 +1,53 @@
+/* Tocador: o mini player de áudio (podcast, leitura em voz), em vidro, 12 px acima da barra de navegação.
+   <div class="ro-tocador" role="region" aria-label="Tocando agora">
+     <img class="ro-tocador__capa" src="…" alt="">
+     <div class="ro-tocador__corpo"><span class="ro-tocador__titulo">Episódio 42</span><span class="ro-tocador__fonte">Podcast X</span></div>
+     <button class="ro-botao ro-botao--icone ro-botao--quieto" aria-label="Pausar">…</button>
+     <progress class="ro-tocador__progresso" value="30" max="100" aria-label="Posição"></progress>
+   </div>
+   Fixo por padrão; ro-tocador--solto deixa no fluxo da página. */
+.ro-tocador {
+  position: fixed;
+  left: var(--ro-espaco-3);
+  right: var(--ro-espaco-3);
+  bottom: calc(var(--ro-barra-altura, 74px) + env(safe-area-inset-bottom) + var(--ro-espaco-1));
+  z-index: 9;
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px 8px 8px;
+  border: 1px solid var(--ro-vidro-borda);
+  border-radius: var(--ro-raio-card);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  box-shadow: var(--ro-sombra-flutua);
+  overflow: hidden;
+}
+.ro-tocador--solto { position: relative; left: auto; right: auto; bottom: auto; }
+.ro-tocador__capa { flex: none; width: 44px; height: 44px; border-radius: var(--ro-raio-pequeno); object-fit: cover; background: var(--ro-preenchimento); }
+.ro-tocador__corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ro-tocador__titulo { font: 600 15px/20px var(--ro-fonte); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-tocador__fonte { font: 400 12px/16px var(--ro-fonte); color: var(--ro-apoio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-tocador__progresso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+}
+.ro-tocador__progresso::-webkit-progress-bar { background: transparent; }
+.ro-tocador__progresso::-webkit-progress-value { background: var(--ro-acento-cheio); }
+.ro-tocador__progresso::-moz-progress-bar { background: var(--ro-acento-cheio); }
+@media (min-width: 768px) {
+  .ro-tocador:not(.ro-tocador--solto) { left: calc(var(--ro-barra-largura, 236px) + var(--ro-espaco-4)); bottom: var(--ro-espaco-4); }
+}
+@media (prefers-reduced-transparency: reduce) { .ro-tocador { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }

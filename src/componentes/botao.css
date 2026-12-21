@@ -1,7 +1,7 @@
-/* Botões. Sempre pílula, no mínimo 44 px de alto, rótulo em mono.
-   <button class="ro-botao">           secundário (contorno)
-   <button class="ro-botao ro-botao--principal">   uma ação principal por tela
-   <button class="ro-botao ro-botao--quieto">      terciário: só texto em cor de apoio, sem borda
+/* Botões. Sempre pílula, no mínimo 44 px de alto, rótulo com verbo no infinitivo ("Salvar", "Concluir").
+   <button class="ro-botao">           secundário (vidro)
+   <button class="ro-botao ro-botao--principal">   uma ação principal por área de tela
+   <button class="ro-botao ro-botao--quieto">      terciário: só texto em cor de apoio
    <button class="ro-botao ro-botao--link">        ação em texto na cor de acento
    Sobre fundo de acento (cartão destacado): some ro-botao--invertido ao principal ou ao padrão.
    <button class="ro-botao ro-botao--perigo">      apagar, sair (combine com confirmar.js)
@@ -16,24 +16,49 @@
   padding: 0 18px;
   border: 1px solid var(--ro-borda);
   border-radius: var(--ro-raio-pilula);
-  background: transparent;
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
   color: var(--ro-texto);
-  font: 700 13px/1 var(--ro-fonte-mono);
+  font: 600 var(--ro-tam-pequeno)/1 var(--ro-fonte);
   text-decoration: none;
   white-space: nowrap;
+  box-sizing: border-box;
   cursor: pointer;
-  transition: background var(--ro-rapido) var(--ro-easing), opacity var(--ro-rapido);
+  transition: background var(--ro-rapido) var(--ro-easing), opacity var(--ro-rapido), transform var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
 }
 .ro-botao:active { opacity: 0.8; }
-.ro-botao:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-botao:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-botao:disabled, .ro-botao[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
-.ro-botao--principal { background: var(--ro-acento); border-color: var(--ro-acento); color: var(--ro-sobre-acento); }
-.ro-botao--quieto { border-color: transparent; padding: 0 8px; color: var(--ro-apoio); font-weight: 400; }
-.ro-botao--link { border-color: transparent; padding: 0 8px; color: var(--ro-acento); }
-.ro-botao--invertido { border: 2px solid var(--ro-sobre-acento); background: transparent; color: inherit; }
-.ro-botao--invertido.ro-botao--principal { border-color: var(--ro-sobre-acento); background: var(--ro-sobre-acento); color: var(--ro-acento); }
+.ro-botao--principal {
+  background: var(--ro-acento-cheio);
+  border-color: var(--ro-acento-borda);
+  color: var(--ro-sobre-acento-cheio);
+  box-shadow: var(--ro-sombra-acento);
+}
+.ro-botao--quieto, .ro-botao--link {
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-weight: 500;
+}
+.ro-botao--quieto { color: var(--ro-apoio); }
+.ro-botao--link { color: var(--ro-acento); font-weight: 600; }
+.ro-botao--quieto:active, .ro-botao--link:active { background: var(--ro-preenchimento-leve); opacity: 1; }
+.ro-botao--invertido { border: 2px solid var(--ro-sobre-acento-cheio); background: transparent; color: inherit; box-shadow: none; }
+.ro-botao--invertido.ro-botao--principal { border-color: var(--ro-sobre-acento-cheio); background: var(--ro-sobre-acento-cheio); color: var(--ro-acento-cheio); }
 .ro-botao--perigo, .ro-perigo { border-color: var(--ro-perigo); color: var(--ro-perigo); }
 .ro-botao--perigo[data-confirmando] { background: var(--ro-perigo); color: var(--ro-fundo); }
-.ro-botao--icone { width: var(--ro-alvo); padding: 0; }
+.ro-botao--icone { width: var(--ro-alvo); padding: 0; flex: none; }
+.ro-botao--icone.ro-botao--quieto { color: var(--ro-texto); }
 .ro-botao--cheio { display: flex; width: 100%; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-botao { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ro-botao--principal { background: var(--ro-acento-cheio); }
+  .ro-botao--quieto, .ro-botao--link, .ro-botao--invertido { background: transparent; }
+}
+@media (prefers-contrast: more) { .ro-botao:not(.ro-botao--quieto, .ro-botao--link) { border-color: var(--ro-borda-forte); } }
+@media (prefers-reduced-motion: reduce) { .ro-botao { transition: none; } }

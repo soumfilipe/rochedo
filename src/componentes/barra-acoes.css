@@ -1,9 +1,9 @@
 /* Barra de ações: rodapé de um formulário ou editor, com a ação principal e as secundárias sempre à vista.
    <div class="ro-barra-acoes">
-     <button class="ro-botao ro-botao--quieto">cancelar</button>
-     <button class="ro-botao ro-botao--principal">salvar</button>
+     <button class="ro-botao ro-botao--quieto">Cancelar</button>
+     <button class="ro-botao ro-botao--principal">Salvar</button>
    </div>
-   Fica colada ao fim da tela (sticky) e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela.
+   Fica colada ao fim da tela (sticky), em vidro, e respeita a área segura do iOS. ro-barra-acoes--fixa a prende à janela.
    ro-barra-acoes--sobre-barra: use em telas que também têm a .ro-barra (navegação inferior). No celular a barra de
    ações para logo acima da navegação, que já cuida da área segura; a partir de 768 px, quando a .ro-barra vira
    --lateral, volta ao fim da tela. Sem navegação inferior, use só .ro-barra-acoes. */
@@ -17,17 +17,17 @@
   justify-content: flex-end;
   gap: var(--ro-espaco-2);
   padding: var(--ro-espaco-3) var(--ro-espaco-4) calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--ro-fundo) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--ro-borda);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  border-top: 1px solid var(--ro-vidro-borda);
 }
 .ro-barra-acoes--fixa { position: fixed; left: 0; right: 0; }
 .ro-barra-acoes > .ro-botao--principal { margin-left: auto; }
 
 /* Acima da .ro-barra no celular; a área segura fica com a navegação, embaixo. */
 .ro-barra-acoes--sobre-barra {
-  bottom: calc(var(--ro-barra-altura, 64px) + env(safe-area-inset-bottom));
+  bottom: calc(var(--ro-barra-altura, 74px) + env(safe-area-inset-bottom));
   padding-bottom: var(--ro-espaco-3);
 }
 /* Mesmo breakpoint de barra.css: a .ro-barra vai para a lateral e a barra de ações volta ao fim da tela. */
@@ -36,4 +36,7 @@
     bottom: 0;
     padding-bottom: calc(var(--ro-espaco-3) + env(safe-area-inset-bottom));
   }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ro-barra-acoes { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

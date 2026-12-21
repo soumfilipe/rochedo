@@ -1,18 +1,27 @@
-/* Cartão: bloco com borda e raio para agrupar conteúdo.
+/* Cartão: superfície de vidro para agrupar conteúdo. Texto nunca fica direto sobre as manchas do fundo: vai num cartão.
    <section class="ro-cartao">…</section>
    <a class="ro-cartao ro-cartao--clicavel" href="…">…</a>       inteiro clicável (a ou button)
-   <div class="ro-cartao ro-cartao--preenchido">…</div>          fundo de superfície, para destacar do fundo
-   Sem sombra. Dentro dele, o espaço entre filhos é por conta de quem usa (gap). */
+   <div class="ro-cartao ro-cartao--preenchido">…</div>          vidro mais opaco, para o que flutua ou precisa destacar
+   Dentro dele, o espaço entre filhos é por conta de quem usa (gap). Uma lista dentro do cartão: .ro-cartao.ro-cartao--lista. */
 .ro-cartao {
   box-sizing: border-box;
-  padding: var(--ro-espaco-4) 18px;
-  border: 1px solid var(--ro-borda);
+  padding: var(--ro-espaco-4);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-card);
-  background: transparent;
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  box-shadow: var(--ro-sombra-vidro);
   color: var(--ro-texto);
   text-decoration: none;
 }
-.ro-cartao--preenchido { background: var(--ro-superficie); }
+.ro-cartao--preenchido { background: var(--ro-vidro-forte); }
+.ro-cartao--lista { padding: 0 0 0 var(--ro-espaco-4); }
+.ro-cartao--lista .ro-linha { padding-right: var(--ro-espaco-4); }
 .ro-cartao--clicavel { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ro-cartao--clicavel:active { background: var(--ro-superficie-2); }
-.ro-cartao--clicavel:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-cartao--clicavel:active { background: var(--ro-vidro-forte); }
+.ro-cartao--clicavel:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-cartao, .ro-cartao--preenchido { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { .ro-cartao { border-color: var(--ro-borda-forte); } }

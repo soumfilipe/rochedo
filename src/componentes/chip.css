@@ -1,7 +1,7 @@
 /* Chip de filtro: escolhe um recorte dentro de uma lista (não navega entre telas: isso é .ro-abas).
-   <button class="ro-chip" aria-pressed="true">lendo</button>
+   <button class="ro-chip" aria-pressed="true">Lendo</button>
    Vários ficam num <div class="ro-chips"> que quebra linha. O estado ligado vem de aria-pressed="true".
-   Escolha de formulário (radio ou checkbox): <label class="ro-chip"><input type="radio" name="freq" value="diaria">todo dia</label>;
+   Escolha de formulário (radio ou checkbox): <label class="ro-chip"><input type="radio" name="freq" value="diaria">Todo dia</label>;
    o input fica escondido e o chip liga com :checked. */
 .ro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ro-chip {
@@ -10,23 +10,30 @@
   gap: 6px;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--ro-borda);
+  border: 1px solid var(--ro-vidro-borda);
   border-radius: var(--ro-raio-pilula);
-  background: transparent;
-  color: var(--ro-texto-forte-apoio);
-  font: 400 13px/1 var(--ro-fonte-mono);
+  background: var(--ro-vidro);
+  -webkit-backdrop-filter: var(--ro-desfoque);
+  backdrop-filter: var(--ro-desfoque);
+  color: var(--ro-texto);
+  font: 500 14px/1 var(--ro-fonte);
   white-space: nowrap;
   cursor: pointer;
   transition: background var(--ro-rapido) var(--ro-easing);
   -webkit-tap-highlight-color: transparent;
 }
-.ro-chip[aria-pressed='true'] { background: var(--ro-texto); border-color: var(--ro-texto); color: var(--ro-fundo); font-weight: 700; }
-.ro-chip:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
-.ro-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.ro-chip[aria-pressed='true'], .ro-chip:has(> input:checked) {
+  border-color: transparent;
+  background: var(--ro-acento-suave);
+  color: var(--ro-acento);
+  font-weight: 600;
+}
+.ro-chip:focus-visible, .ro-chip:has(> input:focus-visible) { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
+.ro-chip:disabled, .ro-chip:has(> input:disabled) { opacity: 0.45; cursor: not-allowed; }
 
 /* variante em <label> com radio/checkbox escondido */
 label.ro-chip { position: relative; }
 .ro-chip > input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-.ro-chip:has(> input:checked) { background: var(--ro-texto); border-color: var(--ro-texto); color: var(--ro-fundo); font-weight: 700; }
-.ro-chip:has(> input:focus-visible) { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
-.ro-chip:has(> input:disabled) { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-transparency: reduce) { .ro-chip { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .ro-chip { border-color: var(--ro-borda-forte); } }
+@media (prefers-reduced-motion: reduce) { .ro-chip { transition: none; } }

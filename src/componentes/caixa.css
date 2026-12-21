@@ -1,15 +1,15 @@
 /* Caixa: marca uma escolha dentro de um formulário (não vale na hora; para isso, use o interruptor).
    Checkbox: várias respostas possíveis. Radio: uma só dentre várias.
-   <label class="ro-opcao"><input class="ro-caixa" type="checkbox"> pedir foto como evidência</label>
-   <label class="ro-opcao"><input class="ro-caixa" type="radio" name="tema" value="claro"> claro</label>
-   A .ro-opcao é a linha de 44 px: o toque vale para ela toda. */
+   <label class="ro-opcao"><input class="ro-caixa" type="checkbox"> Pedir foto como evidência</label>
+   <label class="ro-opcao"><input class="ro-caixa" type="radio" name="tema" value="claro"> Claro</label>
+   A .ro-opcao é a linha de 44 px: o toque vale para ela toda. Para concluir tarefa, use .ro-check (redondo). */
 .ro-opcao {
   display: flex;
   align-items: center;
   gap: var(--ro-espaco-3);
   min-height: var(--ro-alvo);
   color: var(--ro-texto);
-  font: 400 var(--ro-tam-corpo)/1.4 var(--ro-fonte-titulo);
+  font: 400 var(--ro-tam-corpo)/22px var(--ro-fonte);
   cursor: pointer;
 }
 .ro-caixa {
@@ -20,7 +20,7 @@
   width: 24px;
   height: 24px;
   margin: 0;
-  border: 2px solid var(--ro-apoio);
+  border: 2px solid var(--ro-anel);
   border-radius: 7px;
   background: transparent;
   cursor: pointer;
@@ -28,7 +28,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ro-caixa[type='radio'] { border-radius: 50%; }
-.ro-caixa:checked { background: var(--ro-acento); border-color: var(--ro-acento); }
+.ro-caixa:checked { background: var(--ro-acento-cheio); border-color: var(--ro-acento-cheio); }
 .ro-caixa[type='checkbox']:checked::after {
   content: '';
   position: absolute;
@@ -36,7 +36,7 @@
   top: 2px;
   width: 6px;
   height: 11px;
-  border: solid var(--ro-sobre-acento);
+  border: solid var(--ro-sobre-acento-cheio);
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
@@ -45,8 +45,8 @@
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: var(--ro-sobre-acento);
+  background: var(--ro-sobre-acento-cheio);
 }
-.ro-caixa:focus-visible { outline: 2px solid var(--ro-foco); outline-offset: 2px; }
+.ro-caixa:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 2px; }
 .ro-caixa:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ro-caixa { transition: none; } }

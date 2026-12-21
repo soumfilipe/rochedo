@@ -1,51 +1,55 @@
-/* Cabeçalho de tela: rótulo pequeno, título grande e o cursor ▌ (uma vez por tela), com ações opcionais à direita.
+/* Cabeçalho de tela: linha pequena acima (eyebrow), título grande com uma palavra, ações opcionais à direita.
    <header class="ro-cabecalho">
      <div class="ro-cabecalho__texto">
-       <p class="ro-rotulo">dom, 22 nov</p>
-       <h1 class="ro-cabecalho__titulo">Hoje<span class="ro-cabecalho__cursor" aria-hidden="true">▌</span></h1>
+       <p class="ro-rotulo">Domingo, 20 de dezembro</p>
+       <h1 class="ro-cabecalho__titulo">Hoje</h1>
      </div>
      <div class="ro-cabecalho__acoes"><a class="ro-botao ro-botao--icone" …/></div>
    </header>
-   Variação --barra: barra de topo compacta (voltar + título), fica fixa ao rolar:
-   <header class="ro-cabecalho ro-cabecalho--barra"><button class="ro-botao ro-botao--quieto ro-botao--icone">←</button><strong class="ro-cabecalho__titulo">Perfil</strong></header> */
+   Variação --barra: barra de topo em vidro (voltar + título), fica fixa ao rolar:
+   <header class="ro-cabecalho ro-cabecalho--barra"><button class="ro-botao ro-botao--quieto ro-botao--icone">←</button><strong class="ro-cabecalho__titulo">Perfil</strong></header>
+   O cursor ▌ (.ro-cabecalho__cursor) era da identidade anterior: desde o 1.0 fica escondido; pode tirar da marcação. */
 .ro-cabecalho {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--ro-espaco-3);
 }
-.ro-cabecalho__texto { min-width: 0; }
+.ro-cabecalho__texto { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ro-cabecalho__titulo {
-  margin: var(--ro-espaco-1) 0 0;
-  font: 800 var(--ro-tam-titulo)/1 var(--ro-fonte-titulo);
-  letter-spacing: -2px;
+  margin: 0;
+  font: 700 var(--ro-tam-titulo)/41px var(--ro-fonte);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-.ro-cabecalho__cursor { color: var(--ro-acento); animation: ro-piscar 1.1s steps(1) infinite; }
+.ro-cabecalho__cursor { display: none; }
 .ro-cabecalho__acoes { flex: none; display: flex; gap: var(--ro-espaco-2); }
-@keyframes ro-piscar { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ro-cabecalho__cursor { animation: none; } }
 
 .ro-cabecalho--barra {
   position: sticky;
   top: 0;
   z-index: 6;
   box-sizing: border-box;
-  height: 48px;
+  min-height: 52px;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) var(--ro-espaco-2) 4px;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--ro-espaco-2);
-  padding: 0 var(--ro-espaco-3);
-  background: var(--ro-fundo);
-  border-bottom: 1px solid var(--ro-borda);
+  gap: var(--ro-espaco-1);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  border-bottom: 0.5px solid var(--ro-borda);
 }
 .ro-cabecalho--barra .ro-cabecalho__titulo {
   min-width: 0;
   margin: 0;
-  font: 700 var(--ro-tam-corpo)/1.2 var(--ro-fonte-titulo);
+  font: 600 var(--ro-tam-corpo)/22px var(--ro-fonte);
   letter-spacing: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ro-cabecalho--barra .ro-cabecalho__acoes { margin-left: auto; }
+@media (prefers-reduced-transparency: reduce) {
+  .ro-cabecalho--barra { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

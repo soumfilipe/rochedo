@@ -1,5 +1,5 @@
 /* Ação destrutiva: botão em cor de perigo e o estado "confirmando" do confirmar() (rochedo/confirmar.js).
-   Regra: apagar algo que dá para desfazer → aviso com "desfazer" (aviso.js); o que não dá → dois toques. */
+   Regra: apagar algo que dá para desfazer → aviso com "Desfazer" (aviso.js); o que não dá → dois toques. */
 .ro-perigo {
   min-height: var(--ro-alvo);
   padding: 0 18px;
@@ -7,7 +7,7 @@
   border-radius: var(--ro-raio-pilula);
   background: transparent;
   color: var(--ro-perigo);
-  font: 700 13px var(--ro-fonte-mono);
+  font: 600 var(--ro-tam-pequeno) var(--ro-fonte);
   cursor: pointer;
 }
 .ro-perigo[data-confirmando] { background: var(--ro-perigo); color: var(--ro-fundo); animation: ro-sacode 200ms var(--ro-easing); }

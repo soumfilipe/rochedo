@@ -1,0 +1,42 @@
+/* Semana: faixa de sete dias para escolher um dia, com o anel de quanto foi feito em cada um.
+   <div class="ro-semana ro-cartao" role="group" aria-label="Semana">
+     <button class="ro-semana__dia" aria-pressed="true" aria-label="Segunda, 14, 3 de 4 feitos">
+       <span class="ro-semana__nome">S</span><span class="ro-semana__anel ro-semana__anel--parcial">14</span>
+     </button> …
+   </div>
+   Anel: sem modificador = nada feito; --parcial = parte; --completo = tudo (verde). O dia escolhido leva aria-pressed="true". */
+.ro-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px 6px; }
+.ro-semana__dia {
+  min-height: 64px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ro-raio-campo);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ro-texto);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ro-semana__dia[aria-pressed='true'], .ro-semana__dia[aria-current='date'] { background: var(--ro-polegar); box-shadow: var(--ro-sombra-polegar); }
+.ro-semana__dia:focus-visible { outline: 3px solid var(--ro-foco); outline-offset: 0; }
+.ro-semana__nome { font: 600 var(--ro-tam-micro)/13px var(--ro-fonte); color: var(--ro-apoio); text-transform: uppercase; }
+.ro-semana__anel {
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ro-acento-suave-forte);
+  border-radius: 50%;
+  font: 700 var(--ro-tam-rotulo)/1 var(--ro-fonte);
+  font-variant-numeric: tabular-nums;
+}
+.ro-semana__anel--parcial { border-color: var(--ro-acento-cheio); }
+.ro-semana__anel--completo { border-color: var(--ro-sucesso); }

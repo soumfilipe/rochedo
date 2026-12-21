@@ -1,5 +1,6 @@
 /* Selo: contador ou etiqueta curta ao lado de um título ou ícone.
-   <span class="ro-selo">3</span>   <span class="ro-selo ro-selo--acento">novo</span>   <span class="ro-selo ro-selo--perigo">atrasado</span>
+   <span class="ro-selo">3</span>   <span class="ro-selo ro-selo--acento">Novo</span>   <span class="ro-selo ro-selo--perigo">Atrasado</span>
+   ro-selo--notificacao: o vermelho cheio de contagem de notificações.
    Só informa; não é tocável. Se precisar de toque, use .ro-chip. */
 .ro-selo {
   display: inline-flex;
@@ -9,11 +10,13 @@
   height: 20px;
   padding: 0 7px;
   border-radius: var(--ro-raio-pilula);
-  background: var(--ro-superficie-2);
+  background: var(--ro-preenchimento);
   color: var(--ro-texto-forte-apoio);
-  font: 700 11px/1 var(--ro-fonte-mono);
-  letter-spacing: 0.02em;
+  font: 600 12px/1 var(--ro-fonte);
+  font-variant-numeric: tabular-nums;
   box-sizing: border-box;
+  white-space: nowrap;
 }
-.ro-selo--acento { background: var(--ro-acento); color: var(--ro-sobre-acento); }
+.ro-selo--acento { background: var(--ro-acento-suave); color: var(--ro-acento); }
 .ro-selo--perigo { background: transparent; border: 1px solid var(--ro-perigo); color: var(--ro-perigo); }
+.ro-selo--notificacao { background: var(--ro-perigo-cheio); color: #fff; font-weight: 700; }

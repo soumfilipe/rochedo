@@ -1,0 +1,11 @@
+/* Número: um dado em destaque num cartão (sequência, total da semana, livros lidos).
+   <div class="ro-numero ro-cartao">
+     <span class="ro-numero__rotulo">Sequência</span>
+     <span class="ro-numero__valor">12 dias</span>
+     <span class="ro-numero__nota">Recorde: 21</span>
+   </div>
+   Vários lado a lado: num grid de duas colunas no celular. */
+.ro-numero { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+.ro-numero__rotulo { display: flex; align-items: center; gap: 6px; font: 600 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
+.ro-numero__valor { font: 700 24px/30px var(--ro-fonte); font-variant-numeric: tabular-nums; color: var(--ro-texto); }
+.ro-numero__nota { font: 400 var(--ro-tam-rotulo)/18px var(--ro-fonte); color: var(--ro-apoio); }
