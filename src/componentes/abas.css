@@ -3,7 +3,8 @@
    aria-current="page", aria-selected="true" ou a classe .ativa.
    Modificador .ro-abas--cheia: poucas abas dividem a largura toda.
    Se os itens não couberem, só o trilho rola na horizontal; o JS do projeto traz a aba atual para a vista.
-   Trilho de 42 px com itens de 36 px: o toque vale para o trilho todo (regra dos 44 px com a borda). */
+   Trilho de 42 px com itens de 36 px: o toque vale para o trilho todo (regra dos 44 px com a borda).
+   Trilho e aba atual em pílula, como os botões e os chips: tudo o que se toca tem a mesma forma. */
 .ro-abas {
   display: flex;
   gap: 2px;
@@ -11,7 +12,7 @@
   min-width: 0;
   max-width: 100%;
   padding: 3px;
-  border-radius: var(--ro-raio-campo);
+  border-radius: var(--ro-raio-pilula);
   background: var(--ro-preenchimento);
   overflow-x: auto;
   scrollbar-width: none;
@@ -27,7 +28,7 @@
   gap: 6px;
   padding: 0 14px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--ro-raio-pilula);
   background: transparent;
   color: var(--ro-texto);
   font: 500 14px/1 var(--ro-fonte);

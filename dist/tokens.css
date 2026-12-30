@@ -1,4 +1,4 @@
-/* Rochedo 1.1.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
+/* Rochedo 1.2.0 — design system de Filipe Costa. Gerado por scripts/build.mjs: não edite. */
 /* Rochedo 1.0 — tokens no visual Vidro: camadas de vidro translúcido sobre um fundo de cor suave.
    O tema segue o sistema (claro ou escuro). Para forçar: <html data-tema="claro"> ou <html data-tema="escuro">.
    Os nomes de antes do 1.0 continuam valendo (com os valores novos); os que só existem por compatibilidade
@@ -20,7 +20,9 @@
   --ro-tam-titulo-2: 22px; /* título de painel */
   --ro-tam-titulo: 34px; /* large-title: título de tela */
 
-  /* forma */
+  /* forma. Regra dos cantos: o que se toca (botões, abas, chips) é pílula; botão só de ícone vira círculo.
+     Cartões, listas e avisos usam --ro-raio-card; folhas e painéis, --ro-raio-painel. Campos de texto e peças
+     dentro de um cartão (capa, foto, código), --ro-raio-campo ou --ro-raio-pequeno. */
   --ro-raio-pequeno: 8px;
   --ro-raio-campo: 12px; /* peças pequenas, campos */
   --ro-raio-card: 22px; /* listas e cartões */
@@ -35,6 +37,9 @@
   --ro-espaco-4: 16px;
   --ro-espaco-5: 24px;
   --ro-espaco-6: 32px;
+  /* topo: respiro entre a área segura do iPhone (barra de status, ilha) e o primeiro elemento sem fundo próprio,
+     como o voltar ou abas que grudam no topo. Use calc(env(safe-area-inset-top, 0px) + var(--ro-topo-respiro)). */
+  --ro-topo-respiro: 16px;
 
   /* vidro */
   --ro-desfoque: blur(24px) saturate(180%); /* cartões e listas */
