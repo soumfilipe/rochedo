@@ -56,7 +56,7 @@
 
   <section>
     <h2>abas</h2>
-    <p>Navegação entre vistas irmãs da mesma tela. Controle segmentado: trilho cinza translúcido, itens de 36 px, a aba atual vira um polegar claro com sombra. Filtros dentro de uma lista não são abas.</p>
+    <p>Navegação entre vistas irmãs da mesma tela. Controle segmentado em pílula, como os botões: trilho cinza translúcido, itens de 36 px, a aba atual vira um polegar claro com sombra. Filtros dentro de uma lista não são abas.</p>
     <div class="cartao">
       <nav class="ro-abas" id="abas-1" aria-label="exemplo">
         <button type="button" aria-selected="true">notas</button>
@@ -220,6 +220,8 @@ confirmar(botao, () => apagar(id), { rotulo: 'toque de novo para apagar' });</pr
   <section>
     <h2>espaço e texto</h2>
     <p>Passo de 4 px para espaçamento (<code>--ro-espaco-1</code> a <code>-6</code>: 4, 8, 12, 16, 24, 32) e a escala de texto do iOS (<code>--ro-tam-micro</code> 11, <code>-rotulo</code> 13, <code>-pequeno</code> 15, <code>-callout</code> 16, <code>-corpo</code> 17, <code>-destaque</code> 20, <code>-titulo-2</code> 22, <code>-titulo</code> 34). Raios: <code>--ro-raio-pequeno</code> 8, <code>-campo</code> 12, <code>-card</code> 22, <code>-painel</code> 28, <code>-pilula</code>. Use os tokens em vez de números soltos.</p>
+    <p>Regra dos cantos: o que se toca (botões, abas, chips) é pílula, e botão só de ícone vira círculo. Cartões, listas e avisos usam <code>--ro-raio-card</code>; folhas e painéis, <code>--ro-raio-painel</code>; campos de texto e peças dentro de um cartão (capa, foto, código), <code>--ro-raio-campo</code> ou <code>--ro-raio-pequeno</code>.</p>
+    <p>Topo: o primeiro elemento sem fundo próprio (voltar, abas que grudam no topo) fica <code>--ro-topo-respiro</code> (16 px) abaixo da área segura do iPhone, com <code>calc(env(safe-area-inset-top, 0px) + var(--ro-topo-respiro))</code>. Atrás da barra de status vai uma <code>&lt;div class="ro-barra-status" aria-hidden="true"&gt;</code>: faixa de vidro fixa da altura da área segura, que some no navegador comum.</p>
   </section>
 
   <section>

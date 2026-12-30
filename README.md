@@ -21,6 +21,7 @@ Documentação ao vivo: `docs/index.html` (publicada no GitHub Pages, em `/docs/
 | Confirmar (JS) | `dist/confirmar.js` | `confirmar(botao, aoConfirmar, { rotulo, tempo })`: dois toques |
 | Folha (JS) | `dist/folha.js` + `folha.css` | `abrirFolha({ titulo, itens, conteudo })`: menu de ações ou formulário curto |
 | Rótulo | `rotulo.css` | `.ro-rotulo`: eyebrow em caixa alta; `.ro-secao`: título de seção |
+| Barra de status | `barra-status.css` | `.ro-barra-status`: faixa de vidro fixa atrás da barra de status do iPhone |
 | Cabeçalho | `cabecalho.css` | `.ro-cabecalho`: título grande de tela; `--barra` para a barra de topo em vidro |
 | Cartão | `cartao.css` | `.ro-cartao` de vidro (`--preenchido`, `--clicavel`, `--lista`) |
 | Caixa | `caixa.css` | `.ro-caixa` (checkbox/radio) dentro de `.ro-opcao` |
@@ -44,7 +45,7 @@ Todo nome começa com `ro-` (`--ro-acento`, `.ro-abas`), para não colidir com o
 **Com build** (ex.: Life OS):
 
 ```sh
-npm i github:soumfilipe/rochedo#v1.0.0
+npm i github:soumfilipe/rochedo#v1.2.0
 ```
 
 ```js
@@ -73,6 +74,12 @@ import { icone } from 'rochedo/icones.js';     // ícones
 - `ro-feed`: item de notícia, newsletter ou episódio, com ler depois ou tocar.
 - `ro-publicacao`: post do fediverso em vidro, com `ro-aviso-conteudo` e `ro-enquete`.
 - Ícones `play`, `book` e `droplet`.
+
+## Novo no 1.2
+
+- **Regra dos cantos:** o que se toca (botões, abas, chips) é pílula; cartões, listas e avisos usam `--ro-raio-card`; folhas e painéis, `--ro-raio-painel`; campos e peças dentro de um cartão, `--ro-raio-campo` ou `--ro-raio-pequeno`. As abas (`.ro-abas`) passaram do raio de campo para pílula, no trilho e na aba atual.
+- `--ro-topo-respiro` (16 px): distância entre a área segura do topo e o primeiro elemento sem fundo próprio. Use `calc(env(safe-area-inset-top, 0px) + var(--ro-topo-respiro))`.
+- `ro-barra-status`: faixa de vidro fixa com a altura da área segura do topo, para o conteúdo não rolar por baixo do relógio.
 
 ## Versões
 

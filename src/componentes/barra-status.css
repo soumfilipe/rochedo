@@ -1,0 +1,21 @@
+/* Barra de status: faixa de vidro fixa atrás da barra de status do iPhone (relógio, bateria, ilha), para o conteúdo
+   que rola por baixo não se misturar com ela. Tem a altura da área segura do topo: no navegador comum, sem área
+   segura, some sozinha. Uma por página, fora do conteúdo que rola:
+   <div class="ro-barra-status" aria-hidden="true"></div>
+   Requer <meta name="viewport" content="…, viewport-fit=cover"> e, no app instalado, status-bar-style black-translucent.
+   O primeiro elemento sem fundo próprio (voltar, abas que grudam no topo) fica --ro-topo-respiro abaixo dela. */
+.ro-barra-status {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--ro-vidro-forte);
+  -webkit-backdrop-filter: var(--ro-desfoque-barra);
+  backdrop-filter: var(--ro-desfoque-barra);
+  pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ro-barra-status { background: var(--ro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
